@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySpot Tunisie — Réservation Coworking, Places &amp; PC en Ligne</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-surface: #FFFDF9;
+      --bg-surface-muted: #EFE8F7;
+      --text-primary: #24153B;
+      --text-secondary: #5B467A;
+      --border-subtle: #D8C7EE;
+      --accent-primary: #6D28D9;
+      --shadow-bento: 0 12px 32px -12px rgba(76, 29, 149, 0.12);
+      --shadow-hover: 0 20px 38px -14px rgba(109, 40, 217, 0.24);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #171024;
+      --bg-surface: #231836;
+      --bg-surface-muted: #32224C;
+      --text-primary: #FAF7F2;
+      --text-secondary: #D8C7EE;
+      --border-subtle: #5B3E8C;
+      --accent-primary: #8B5CF6;
+      --shadow-bento: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+      --shadow-hover: 0 22px 42px -14px rgba(139, 92, 246, 0.28);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-bento);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .surface-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .surface-muted {
+      background-color: var(--bg-surface-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    /* Bento Grid responsive */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .bento-intro { grid-column: span 6; }
+      .bento-mood { grid-column: span 4; }
+      .bento-result { grid-column: span 2; }
+    }
+
+    @media (min-width: 1024px) {
+      .bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.5rem;
+      }
+      .bento-intro { grid-column: span 5; }
+      .bento-mood { grid-column: span 4; }
+      .bento-result { grid-column: span 3; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.97) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Palette Violet Royal & Ivoire */
+    .bg-indigo-600, .bg-indigo-500 { background-color: #6D28D9 !important; }
+    .bg-indigo-700 { background-color: #5B21B6 !important; }
+    .bg-indigo-600\/10, .bg-indigo-500\/10, .bg-indigo-500\/15 { background-color: rgba(109, 40, 217, 0.12) !important; }
+    .bg-indigo-500\/20 { background-color: rgba(109, 40, 217, 0.22) !important; }
+    .text-indigo-600, .text-indigo-400, .text-indigo-200 { color: #6D28D9 !important; }
+    [data-theme="dark"] .text-indigo-600,
+    [data-theme="dark"] .text-indigo-400,
+    [data-theme="dark"] .text-indigo-200 { color: #C4B5FD !important; }
+    .border-indigo-500, .border-indigo-600 { border-color: #6D28D9 !important; }
+    .border-indigo-500\/50 { border-color: rgba(109, 40, 217, 0.55) !important; }
+    .hover\:bg-indigo-700:hover { background-color: #5B21B6 !important; }
+    .hover\:text-indigo-600:hover, .dark\:hover\:text-indigo-400:hover { color: #5B21B6 !important; }
+    .from-indigo-600 { --tw-gradient-from: #6D28D9 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgba(109, 40, 217, 0) var(--tw-gradient-to-position) !important; }
+    .to-violet-600 { --tw-gradient-to: #4C1D95 var(--tw-gradient-to-position) !important; }
+
+    .bg-emerald-500, .bg-emerald-600 { background-color: #7C3AED !important; }
+    .bg-emerald-700 { background-color: #5B21B6 !important; }
+    .bg-emerald-500\/10, .bg-emerald-500\/15 { background-color: rgba(124, 58, 237, 0.14) !important; }
+    .text-emerald-600, .text-emerald-400 { color: #5B21B6 !important; }
+    [data-theme="dark"] .text-emerald-600,
+    [data-theme="dark"] .text-emerald-400 { color: #DDD6FE !important; }
+    .border-emerald-500\/50 { border-color: rgba(124, 58, 237, 0.65) !important; }
+    .bg-amber-500, .bg-amber-600 { background-color: #4C1D95 !important; color: #FAF7F2 !important; }
+    .text-amber-500 { color: #6D28D9 !important; background-color: transparent !important; }
+    [data-theme="dark"] .text-amber-500 { color: #E9D5FF !important; background-color: transparent !important; }
+    .bg-rose-500, .bg-rose-500\/15 { background-color: rgba(109, 40, 217, 0.16) !important; }
+    .text-rose-600, .text-rose-500, .text-rose-400 { color: #5B21B6 !important; }
+    .border-rose-500\/30 { border-color: rgba(109, 40, 217, 0.35) !important; }
+
+    .bg-slate-700 { background-color: #5B467A !important; }
+    .bg-slate-200, .bg-slate-300 { background-color: #E5DCF2 !important; }
+    .text-slate-900 { color: #24153B !important; }
+    .text-slate-500 { color: #5B467A !important; }
+    .border-slate-200 { border-color: #D8C7EE !important; }
+    input:focus, select:focus { border-color: #6D28D9 !important; box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14); }
+    ::selection { background: rgba(109, 40, 217, 0.25); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500/20 selection:text-indigo-600">
+
+  <!-- Notifications Toast -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <!-- ==========================================================================
+       BARRE DE NAVIGATION PRINCIPALE + LOGO STUDYSPOT
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Logo StudySpot -->
+      <button type="button" onclick="navigateToView('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-[#FAF7F2] flex items-center justify-center shadow-md group-hover:scale-105 transition overflow-hidden border border-white/25">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 6C12.75 6 8.5 10.25 8.5 15.5C8.5 22.625 18 31 18 31C18 31 27.5 22.625 27.5 15.5C27.5 10.25 23.25 6 18 6Z" fill="#FAF7F2" fill-opacity="0.18" stroke="#FAF7F2" stroke-width="2" />
+            <path d="M12.5 13.5C14.5 13 16.5 13.5 18 14.8C19.5 13.5 21.5 13 23.5 13.5V20.5C21.5 20 19.5 20.5 18 21.8C16.5 20.5 14.5 20 12.5 20.5V13.5Z" fill="#FAF7F2" />
+            <circle cx="18" cy="11.2" r="1.6" fill="#DDD6FE" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">StudySpot</span>
+            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+              24 Gouvernorats
+            </span>
+          </div>
+          <p class="hidden md:block text-xs text-muted">Coworking, Bibliothèques &amp; Cafés d'Étude</p>
+        </div>
+      </button>
+
+      <!-- Liens de navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-muted" aria-label="Navigation principale">
+        <button type="button" onclick="navigateToView('home')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+          Accueil
+        </button>
+        <button type="button" onclick="scrollToCatalogue()" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+          Explorer les espaces
+        </button>
+        <button type="button" onclick="navigateToView('bookings')" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1.5">
+          <span>Mes Réservations</span>
+          <span id="navBookingsCount" class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">0</span>
+        </button>
+      </nav>
+
+      <!-- Actions rapides -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          onclick="navigateToView('bookings')"
+          class="px-3 py-2.5 rounded-xl surface-muted hover:border-emerald-500/50 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition"
+          title="Consulter mes tickets et réservations"
+        >
+          <span>🎫</span>
+          <span class="hidden sm:inline">Réservations</span>
+          <span id="headerBookingsBadge" class="px-1.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">0</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="p-2.5 sm:px-3 py-2.5 rounded-xl surface-muted hover:border-indigo-500/50 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition"
+          aria-label="Basculer le thème clair ou sombre"
+        >
+          <span id="themeIcon" class="text-base leading-none">🌙</span>
+          <span id="themeLabel" class="hidden md:inline text-xs font-semibold">Sombre</span>
+        </button>
+
+        <button
+          id="openFavoritesDrawerBtn"
+          type="button"
+          class="px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition"
+        >
+          <span>♥</span>
+          <span class="hidden sm:inline">Favoris</span>
+          <span id="favoritesBadge" class="px-1.5 py-0.5 text-xs font-bold rounded-full bg-white text-indigo-600">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       VUE 1 : PAGE D'ACCUEIL CRÉATIVE + BENTO + CATALOGUE (24 GOUVERNORATS)
+       ========================================================================== -->
+  <div id="view-home" class="flex-1">
+    <!-- Bannière d'accueil créative avec étudiants au travail -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+      <div class="surface-card rounded-3xl overflow-hidden grid lg:grid-cols-12 items-stretch">
+        <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+              <span>✦ Bienvenue sur StudySpot Tunisie</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight leading-[1.12]">
+              Ton espace d'étude idéal, <span class="text-indigo-600 dark:text-indigo-400">prêt quand tu arrives</span>.
+            </h1>
+            <p class="text-sm sm:text-base text-muted leading-relaxed">
+              Coworkings vibrants, bibliothèques paisibles et cafés d'étude connectés à travers les <strong>24 gouvernorats</strong>. Vérifie la disponibilité des places et des PC en direct, puis réserve ta session en quelques secondes.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onclick="scrollToCatalogue()"
+              class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition"
+            >
+              Découvrir les espaces →
+            </button>
+            <button
+              type="button"
+              onclick="quickFilterCategory('Bibliothèque')"
+              class="px-4 py-3.5 rounded-2xl surface-muted hover:border-indigo-500 text-xs sm:text-sm font-bold transition"
+            >
+              📚 Bibliothèques
+            </button>
+            <button
+              type="button"
+              onclick="quickFilterCategory('Café Étude')"
+              class="px-4 py-3.5 rounded-2xl surface-muted hover:border-indigo-500 text-xs sm:text-sm font-bold transition"
+            >
+              ☕ Cafés d'étude
+            </button>
+            <button
+              type="button"
+              onclick="quickFilterCategory('Coworking')"
+              class="px-4 py-3.5 rounded-2xl surface-muted hover:border-indigo-500 text-xs sm:text-sm font-bold transition"
+            >
+              💼 Coworkings
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[390px] bg-violet-950">
+          <img
+            id="heroStudentsBanner"
+            src=""
+            alt="Étudiants travaillant et collaborant dans un espace d'étude moderne aux accents violet royal"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#171024]/80 via-transparent to-transparent flex items-end p-5 sm:p-6">
+            <div class="surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-4 w-full">
+              <div>
+                <p class="text-xs font-extrabold">Sessions en direct • 24 Gouvernorats</p>
+                <p class="text-[11px] text-muted">Places libres &amp; postes PC vérifiés instantanément</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold shrink-0">
+                ⚡ Dispo immédiate
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Bento : Compteurs & Mode Express -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-10 sm:pt-6 sm:pb-12">
+      <div class="bento-grid">
+        <!-- Bloc 1 : Compteurs temps réel -->
+        <article class="bento-intro surface-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-indigo-500/15 blur-2xl pointer-events-none"></div>
+          <div class="space-y-3.5 relative">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Disponibilité vérifiée en temps réel</span>
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.15]">
+              Réserve ta place ou ton <span class="text-indigo-600 dark:text-indigo-400">PC d'étude</span> en 2 clics.
+            </h2>
+
+            <p class="text-sm text-muted leading-relaxed">
+              Vérifie instantanément les places libres, les postes informatiques disponibles, le débit Wi-Fi et l'itinéraire GPS exact dans les <strong>24 gouvernorats de Tunisie</strong>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t" style="border-color: var(--border-subtle);">
+            <div>
+              <p id="statTotalSpaces" class="font-display text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0</p>
+              <p class="text-xs text-muted">Espaces actifs</p>
+            </div>
+            <div>
+              <p id="statAvailableSeats" class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+              <p class="text-xs text-muted">Places libres</p>
+            </div>
+            <div>
+              <p id="statAvailablePcs" class="font-display text-2xl font-extrabold text-amber-500">0</p>
+              <p class="text-xs text-muted">PC disponibles</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bloc 2 : Trouve-moi un spot maintenant -->
+        <article class="bento-mood surface-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">✨ Mode Express</span>
+              <span class="text-xs text-muted">Sélection intelligente</span>
+            </div>
+            <h2 class="font-display text-xl font-bold">Trouve-moi un spot maintenant</h2>
+            <p class="text-xs text-muted mt-1">Choisis ton besoin du moment :</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+              <button type="button" data-mood="silence" class="mood-btn text-left p-3 rounded-2xl border-2 border-indigo-600 bg-indigo-600/10 transition flex items-start gap-2.5">
+                <span class="text-lg leading-none mt-0.5">🤫</span>
+                <div>
+                  <p class="text-xs font-bold">Silence absolu</p>
+                  <p class="text-[11px] text-muted">Concentration max</p>
+                </div>
+              </button>
+
+              <button type="button" data-mood="pc" class="mood-btn text-left p-3 rounded-2xl surface-muted hover:border-indigo-500/50 transition flex items-start gap-2.5">
+                <span class="text-lg leading-none mt-0.5">💻</span>
+                <div>
+                  <p class="text-xs font-bold">Avec PC disponible</p>
+                  <p class="text-[11px] text-muted">Poste équipé prêt</p>
+                </div>
+              </button>
+
+              <button type="button" data-mood="groupe" class="mood-btn text-left p-3 rounded-2xl surface-muted hover:border-indigo-500/50 transition flex items-start gap-2.5">
+                <span class="text-lg leading-none mt-0.5">🤝</span>
+                <div>
+                  <p class="text-xs font-bold">Travail en groupe</p>
+                  <p class="text-[11px] text-muted">Salles collaboratives</p>
+                </div>
+              </button>
+
+              <button type="button" data-mood="budget" class="mood-btn text-left p-3 rounded-2xl surface-muted hover:border-indigo-500/50 transition flex items-start gap-2.5">
+                <span class="text-lg leading-none mt-0.5">💸</span>
+                <div>
+                  <p class="text-xs font-bold">Petit budget</p>
+                  <p class="text-[11px] text-muted">Tarif étudiant doux</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t flex items-center justify-between text-xs text-muted" style="border-color: var(--border-subtle);">
+            <span>Filtré par places libres</span>
+            <button id="shuffleMoodSpotBtn" type="button" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              Autre suggestion ↻
+            </button>
+          </div>
+        </article>
+
+        <!-- Bloc 3 : Carte du Spot Recommandé -->
+        <aside id="recommendedSpotCard" class="bento-result surface-card rounded-3xl p-5 flex flex-col justify-between"></aside>
+      </div>
+    </section>
+
+    <!-- Section Catalogue & Filtres -->
+    <section id="catalogue-spots" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            Réseau National — 24 Gouvernorats
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">
+            Coworkings, Bibliothèques &amp; Cafés d'Étude
+          </h2>
+        </div>
+        <p id="resultsCountText" class="text-sm font-medium text-muted">Affichage des espaces</p>
+      </div>
+
+      <!-- Barre de filtres multi-critères -->
+      <div class="surface-card rounded-3xl p-4 sm:p-6 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+          <div class="lg:col-span-3">
+            <label for="searchInput" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              Recherche
+            </label>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Nom, quartier, fibre, café..."
+              class="w-full px-3.5 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500"
+            />
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="cityFilter" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              Gouvernorat / Ville (Tunisie)
+            </label>
+            <select
+              id="cityFilter"
+              class="w-full px-3 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500"
+            >
+              <option value="all">Toutes les villes (24 Gouvernorats)</option>
+              <optgroup label="Grand Tunis">
+                <option value="Tunis">Tunis (Centre, Lac, La Marsa, El Menzah)</option>
+                <option value="Ariana">Ariana (Ennasr, La Soukra, Ariana Ville)</option>
+                <option value="Ben Arous">Ben Arous (El Mourouj, Ezzahra, Mégrine)</option>
+                <option value="Manouba">La Manouba (Campus Manouba, Den Den)</option>
+              </optgroup>
+              <optgroup label="Cap Bon & Nord-Est">
+                <option value="Nabeul">Nabeul (Nabeul Ville, Hammamet, Kélibia)</option>
+                <option value="Bizerte">Bizerte (Bizerte Centre, Menzel Bourguiba)</option>
+                <option value="Zaghouan">Zaghouan (Zaghouan Ville, El Fahs)</option>
+              </optgroup>
+              <optgroup label="Nord-Ouest">
+                <option value="Béja">Béja (Béja Centre, Medjez el-Bab)</option>
+                <option value="Jendouba">Jendouba (Jendouba, Tabarka)</option>
+                <option value="Le Kef">Le Kef (Le Kef Centre, Dahmani)</option>
+                <option value="Siliana">Siliana (Siliana Centre, Makthar)</option>
+              </optgroup>
+              <optgroup label="Sahel & Centre-Est">
+                <option value="Sousse">Sousse (Sahloul, Boujaafar, Hammam Sousse)</option>
+                <option value="Monastir">Monastir (Corniche, Stah Jabeur, Ksar Hellal)</option>
+                <option value="Mahdia">Mahdia (Zone Touristique, Mahdia Centre)</option>
+                <option value="Sfax">Sfax (Route de Tunis, Bab Bhar, Sakiet Ezzit)</option>
+              </optgroup>
+              <optgroup label="Centre-Ouest">
+                <option value="Kairouan">Kairouan (Kairouan Centre, Aghlabides)</option>
+                <option value="Kasserine">Kasserine (Kasserine Centre, Sbeitla)</option>
+                <option value="Sidi Bouzid">Sidi Bouzid (Sidi Bouzid Centre, Regueb)</option>
+              </optgroup>
+              <optgroup label="Sud-Est">
+                <option value="Gabès">Gabès (Zrig, Gabès Centre)</option>
+                <option value="Médenine">Médenine (Médenine, Djerba Houmt Souk, Zarzis)</option>
+                <option value="Tataouine">Tataouine (Tataouine Centre, Ghomrassen)</option>
+              </optgroup>
+              <optgroup label="Sud-Ouest">
+                <option value="Gafsa">Gafsa (Sidi Ahmed Zarrouk, Gafsa Centre)</option>
+                <option value="Tozeur">Tozeur (Tozeur Centre, Nefta)</option>
+                <option value="Kébili">Kébili (Kébili Centre, Douz)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="categoryFilter" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              Type d'espace
+            </label>
+            <select
+              id="categoryFilter"
+              class="w-full px-3 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500"
+            >
+              <option value="all">Tous types</option>
+              <option value="Coworking">Coworking</option>
+              <option value="Café Étude">Café Étude</option>
+              <option value="Bibliothèque">Bibliothèque</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <label for="availabilityFilter" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+              Disponibilité
+            </label>
+            <select
+              id="availabilityFilter"
+              class="w-full px-3 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500"
+            >
+              <option value="all">Tous les espaces</option>
+              <option value="seats">Places libres uniquement</option>
+              <option value="pcs">PC disponibles uniquement</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2 flex gap-2">
+            <div class="flex-1">
+              <label for="sortFilter" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+                Trier
+              </label>
+              <select
+                id="sortFilter"
+                class="w-full px-2.5 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500"
+              >
+                <option value="rating-desc">Mieux notés</option>
+                <option value="price-asc">Prix croissant</option>
+                <option value="seats-desc">Plus de places</option>
+                <option value="pcs-desc">Plus de PC</option>
+              </select>
+            </div>
+            <button
+              id="resetFiltersBtn"
+              type="button"
+              class="px-3 py-2.5 rounded-xl surface-muted hover:border-indigo-500 text-xs font-bold self-end transition"
+              title="Réinitialiser"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grille des espaces -->
+      <div id="spotsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- État vide -->
+      <div id="emptyResultsBox" class="hidden surface-card rounded-3xl p-10 text-center">
+        <p class="text-3xl mb-2">🔍</p>
+        <h3 class="font-display text-xl font-bold">Aucun espace trouvé avec ces critères</h3>
+        <p class="text-sm text-muted mt-1">Essaie de modifier la ville ou le filtre de disponibilité.</p>
+        <button type="button" onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">
+          Voir tous les espaces
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==========================================================================
+       VUE 2 : PAGE DE RÉSERVATION ÉTUDIANT (ÉTAPE 1)
+       ========================================================================== -->
+  <section id="view-reservation" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <button type="button" onclick="navigateToView('home')" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+        <span>← Retour aux espaces</span>
+      </button>
+
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <span class="px-3 py-1.5 rounded-full bg-indigo-600 text-white">1. Réservation Étudiant</span>
+        <span class="text-muted">→</span>
+        <span class="px-3 py-1.5 rounded-full surface-muted text-muted">2. Paiement &amp; Ticket</span>
+      </div>
+    </div>
+
+    <div id="reservationContainer" class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start animate-pop"></div>
+  </section>
+
+  <!-- ==========================================================================
+       VUE 3 : PAGE DE PAIEMENT SÉCURISÉ & TICKET (ÉTAPE 2)
+       ========================================================================== -->
+  <section id="view-payment" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <button type="button" onclick="navigateToView('reservation')" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+        <span>← Modifier ma réservation</span>
+      </button>
+
+      <div class="flex items-center gap-2 text-xs font-bold">
+        <span class="px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">✓ 1. Réservation</span>
+        <span class="text-muted">→</span>
+        <span class="px-3 py-1.5 rounded-full bg-indigo-600 text-white">2. Paiement Sécurisé</span>
+      </div>
+    </div>
+
+    <div id="paymentContainer" class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start animate-pop"></div>
+  </section>
+
+  <!-- ==========================================================================
+       VUE 4 : MES RÉSERVATIONS & TICKETS NUMÉRIQUES
+       ========================================================================== -->
+  <section id="view-bookings" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Espace Étudiant</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-0.5">Mes Réservations &amp; Pass d'Accès</h2>
+      </div>
+      <button type="button" onclick="navigateToView('home')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition">
+        + Nouvelle réservation
+      </button>
+    </div>
+
+    <div id="bookingsListContainer" class="space-y-4"></div>
+  </section>
+
+  <!-- ==========================================================================
+       PIED DE PAGE
+       ========================================================================== -->
+  <footer class="border-t py-8 mt-auto" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-sm" style="color: var(--text-primary);">StudySpot Tunisie</span>
+        <span>• Violet Royal &amp; Ivoire • 24 Gouvernorats</span>
+      </div>
+      <p>Plateforme étudiante de réservation d'espaces de travail, bibliothèques et cafés d'étude.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       ASSISTANT STUDYSPOT (CHATBOT UNIVERSEL)
+       ========================================================================== -->
+  <div id="chatbotRoot" class="fixed bottom-5 left-5 z-[55]" style="z-index:55;">
+    <button
+      id="chatToggleBtn"
+      type="button"
+      class="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg flex items-center justify-center text-2xl transition"
+      aria-label="Ouvrir l'assistant StudySpot"
+      aria-expanded="false"
+    >💬</button>
+
+    <section
+      id="chatPanel"
+      class="hidden absolute bottom-16 left-0 w-[calc(100vw-2.5rem)] max-w-sm h-[72vh] max-h-[36rem] surface-card rounded-3xl flex-col overflow-hidden animate-pop"
+      role="dialog"
+      aria-label="Assistant StudySpot"
+    >
+      <div class="px-4 py-3 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center text-base">🎓</div>
+          <div>
+            <p class="font-display text-sm font-extrabold leading-tight">Assistant StudySpot</p>
+            <p class="text-[11px] text-muted">Répond à toutes tes questions &amp; recherches</p>
+          </div>
+        </div>
+        <button id="chatCloseBtn" type="button" class="w-8 h-8 rounded-xl surface-muted flex items-center justify-center text-xs font-bold" aria-label="Fermer">✕</button>
+      </div>
+
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm" aria-live="polite"></div>
+
+      <div id="chatChips" class="px-3 pt-2 flex flex-wrap gap-1.5"></div>
+
+      <form id="chatForm" class="p-3 flex items-center gap-2" autocomplete="off">
+        <input
+          id="chatInput"
+          type="text"
+          maxlength="300"
+          placeholder="Écris n'importe quelle question ou recherche..."
+          class="flex-1 px-3.5 py-2.5 rounded-xl surface-muted text-sm focus:outline-none"
+          aria-label="Ton message"
+        />
+        <button id="chatSendBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition" aria-label="Envoyer">➤</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ==========================================================================
+       MODALE DÉTAILS COMPLETS + PHOTOS + DISPONIBILITÉ + CARTE GPS
+       ========================================================================== -->
+  <div
+    id="spotDetailModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/65 backdrop-blur-xs overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detailModalTitle"
+  >
+    <div id="spotDetailContent" class="surface-card rounded-3xl max-w-3xl w-full overflow-hidden my-auto animate-pop"></div>
+  </div>
+
+  <!-- ==========================================================================
+       TIROIR LATÉRAL DES FAVORIS
+       ========================================================================== -->
+  <div
+    id="favoritesDrawerOverlay"
+    class="fixed inset-0 z-50 hidden bg-slate-950/55 backdrop-blur-xs justify-end"
+    role="dialog"
+    aria-modal="true"
+  >
+    <aside class="surface-card w-full max-w-md h-full p-6 flex flex-col justify-between overflow-y-auto animate-pop rounded-l-3xl border-r-0">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b" style="border-color: var(--border-subtle);">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Ma sélection</span>
+            <h2 class="font-display text-xl font-extrabold">Mes Espaces Favoris</h2>
+          </div>
+          <button
+            id="closeFavoritesDrawerBtn"
+            type="button"
+            class="w-9 h-9 rounded-xl surface-muted flex items-center justify-center font-bold hover:border-indigo-500 transition"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="favoritesDrawerList" class="mt-5 space-y-3"></div>
+      </div>
+      <p class="pt-4 mt-6 border-t text-xs text-muted" style="border-color: var(--border-subtle);">
+        Sauvegardé localement sur ton navigateur.
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       PHOTO D'ACCUEIL CRÉATIVE (ÉTUDIANTS AU TRAVAIL) + ILLUSTRATIONS & PHOTOS
+       ========================================================================== */
+    const HERO_STUDENTS_SVG = `
+      <svg viewBox="0 0 800 500" class="w-full h-full object-cover" role="img" aria-label="Étudiants travaillant ensemble dans un espace StudySpot">
+        <defs>
+          <linearGradient id="royalGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4C1D95" />
+            <stop offset="55%" stop-color="#6D28D9" />
+            <stop offset="100%" stop-color="#2E1065" />
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#royalGrad)" />
+        <circle cx="650" cy="110" r="140" fill="#DDD6FE" fill-opacity="0.12" />
+        <circle cx="150" cy="410" r="170" fill="#C4B5FD" fill-opacity="0.1" />
+        <!-- Étagères & livres -->
+        <rect x="65" y="65" width="210" height="145" rx="16" fill="#FAF7F2" fill-opacity="0.12" stroke="#EDE9FE" stroke-opacity="0.25" />
+        <rect x="85" y="110" width="16" height="45" rx="3" fill="#DDD6FE" />
+        <rect x="106" y="118" width="14" height="37" rx="3" fill="#F5D0FE" />
+        <rect x="125" y="106" width="18" height="49" rx="3" fill="#A78BFA" />
+        <rect x="155" y="172" width="16" height="36" rx="3" fill="#FAF7F2" />
+        <rect x="176" y="166" width="15" height="42" rx="3" fill="#C4B5FD" />
+        <!-- Grande table d'étude -->
+        <rect x="90" y="325" width="620" height="20" rx="10" fill="#FAF7F2" />
+        <rect x="145" y="345" width="16" height="155" fill="#DDD6FE" />
+        <rect x="639" y="345" width="16" height="155" fill="#DDD6FE" />
+        <!-- Étudiant 1 (gauche) -->
+        <circle cx="235" cy="182" r="28" fill="#FDE68A" />
+        <path d="M192 325 C192 252, 278 252, 278 325 Z" fill="#8B5CF6" />
+        <polygon points="265,324 345,324 333,275 277,275" fill="#1E1B4B" stroke="#FAF7F2" stroke-width="3" />
+        <!-- Étudiant 2 (centre) -->
+        <circle cx="400" cy="168" r="30" fill="#FDBA74" />
+        <path d="M352 325 C352 245, 448 245, 448 325 Z" fill="#FAF7F2" />
+        <rect x="372" y="295" width="56" height="28" rx="6" fill="#DDD6FE" />
+        <!-- Étudiant 3 (droite) -->
+        <circle cx="565" cy="184" r="28" fill="#FDE68A" />
+        <path d="M522 325 C522 254, 608 254, 608 325 Z" fill="#A78BFA" />
+        <polygon points="462,324 542,324 530,275 474,275" fill="#1E1B4B" stroke="#FAF7F2" stroke-width="3" />
+        <!-- Tasse café & lampe -->
+        <rect x="448" y="303" width="22" height="20" rx="5" fill="#F5D0FE" />
+      </svg>
+    `;
+
+    function initHeroBanner() {
+      const img = document.getElementById("heroStudentsBanner");
+      if (!img) return;
+      const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(HERO_STUDENTS_SVG.trim());
+      img.src = svgDataUrl;
+    }
+
+    function getExplicitSpaceIllustrationSVG(sceneType, c1, c2, title) {
+      const safeTitle = title.replace(/[<>&"']/g, "");
+      if (sceneType === "pc-lab") {
+        return `
+          <svg viewBox="0 0 600 260" class="w-full h-full object-cover" role="img" aria-label="Salle PC de ${safeTitle}">
+            <defs>
+              <linearGradient id="bg-${c1.slice(1)}-${c2.slice(1)}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}" />
+                <stop offset="100%" stop-color="${c2}" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="260" fill="url(#bg-${c1.slice(1)}-${c2.slice(1)})" />
+            <rect x="35" y="28" width="530" height="115" rx="14" fill="#FAF7F2" fill-opacity="0.14" stroke="#FAF7F2" stroke-opacity="0.28" stroke-width="2" />
+            <line x1="210" y1="28" x2="210" y2="143" stroke="#FAF7F2" stroke-opacity="0.25" stroke-width="2" />
+            <line x1="390" y1="28" x2="390" y2="143" stroke="#FAF7F2" stroke-opacity="0.25" stroke-width="2" />
+            <rect x="45" y="182" width="510" height="14" rx="6" fill="#FAF7F2" />
+            <rect x="75" y="196" width="14" height="64" fill="#DDD6FE" />
+            <rect x="511" y="196" width="14" height="64" fill="#DDD6FE" />
+            <rect x="95" y="116" width="96" height="56" rx="7" fill="#1E1B4B" stroke="#FAF7F2" stroke-width="3" />
+            <rect x="103" y="124" width="80" height="40" rx="3" fill="#C4B5FD" fill-opacity="0.45" />
+            <rect x="252" y="116" width="96" height="56" rx="7" fill="#1E1B4B" stroke="#FAF7F2" stroke-width="3" />
+            <rect x="260" y="124" width="80" height="40" rx="3" fill="#E9D5FF" fill-opacity="0.45" />
+            <rect x="409" y="116" width="96" height="56" rx="7" fill="#1E1B4B" stroke="#FAF7F2" stroke-width="3" />
+            <rect x="417" y="124" width="80" height="40" rx="3" fill="#DDD6FE" fill-opacity="0.45" />
+          </svg>
+        `;
+      }
+
+      if (sceneType === "quiet-library") {
+        return `
+          <svg viewBox="0 0 600 260" class="w-full h-full object-cover" role="img" aria-label="Bibliothèque ${safeTitle}">
+            <defs>
+              <linearGradient id="lib-${c1.slice(1)}-${c2.slice(1)}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}" />
+                <stop offset="100%" stop-color="${c2}" />
+              </linearGradient>
+            </defs>
+            <rect width="600" height="260" fill="url(#lib-${c1.slice(1)}-${c2.slice(1)})" />
+            <rect x="40" y="24" width="220" height="150" rx="10" fill="#1E1B4B" fill-opacity="0.28" />
+            <line x1="48" y1="68" x2="252" y2="68" stroke="#FAF7F2" stroke-opacity="0.3" stroke-width="3" />
+            <line x1="48" y1="115" x2="252" y2="115" stroke="#FAF7F2" stroke-opacity="0.3" stroke-width="3" />
+            <rect x="60" y="36" width="12" height="30" rx="2" fill="#FAF7F2" />
+            <rect x="76" y="40" width="10" height="26" rx="2" fill="#DDD6FE" />
+            <rect x="90" y="34" width="14" height="32" rx="2" fill="#E9D5FF" />
+            <rect x="115" y="82" width="12" height="31" rx="2" fill="#C4B5FD" />
+            <rect x="132" y="85" width="15" height="28" rx="2" fill="#FAF7F2" />
+            <rect x="290" y="24" width="270" height="145" rx="14" fill="#FAF7F2" fill-opacity="0.18" stroke="#FAF7F2" stroke-opacity="0.35" stroke-width="2" />
+            <rect x="55" y="185" width="490" height="14" rx="6" fill="#FAF7F2" />
+            <polygon points="245,184 315,184 305,152 255,152" fill="#FAF7F2" />
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 600 260" class="w-full h-full object-cover" role="img" aria-label="Espace ${safeTitle}">
+          <defs>
+            <linearGradient id="cow-${c1.slice(1)}-${c2.slice(1)}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="260" fill="url(#cow-${c1.slice(1)}-${c2.slice(1)})" />
+          <path d="M60 185 V85 a65 65 0 0 1 130 0 V185 Z" fill="#FAF7F2" fill-opacity="0.14" />
+          <path d="M235 185 V85 a65 65 0 0 1 130 0 V185 Z" fill="#FAF7F2" fill-opacity="0.18" />
+          <path d="M410 185 V85 a65 65 0 0 1 130 0 V185 Z" fill="#FAF7F2" fill-opacity="0.14" />
+          <rect x="115" y="182" width="380" height="15" rx="7" fill="#FAF7F2" />
+          <rect x="145" y="197" width="12" height="63" fill="#DDD6FE" />
+          <rect x="452" y="197" width="12" height="63" fill="#DDD6FE" />
+          <polygon points="180,181 245,181 236,149 189,149" fill="#1E1B4B" stroke="#FAF7F2" stroke-width="2" />
+          <polygon points="340,181 405,181 396,149 349,149" fill="#1E1B4B" stroke="#FAF7F2" stroke-width="2" />
+          <rect x="282" y="167" width="18" height="14" rx="4" fill="#E9D5FF" />
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       CATALOGUE ENRICHI : COWORKINGS, BIBLIOTHÈQUES & CAFÉS D'ÉTUDE
+       ========================================================================== */
+    const CATEGORY_PHOTOS = {
+      "Coworking": [
+        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=75",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75"
+      ],
+      "Bibliothèque": [
+        "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=75",
+        "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=75"
+      ],
+      "Café Étude": [
+        "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=75",
+        "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=75"
+      ]
+    };
+
+    const GOVERNORATES_CONFIG = [
+      {
+        gov: "Tunis", lat: 36.8355, lng: 10.2325,
+        spaces: [
+          { name: "Cogite Coworking Lac 1", neighborhood: "Les Berges du Lac 1, Tunis", category: "Coworking", scene: "coworking", totalSeats: 36, availableSeats: 14, totalPcs: 12, availablePcs: 5, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 6.0, hours: "08h00 - 22h00", lat: 36.8355, lng: 10.2325, description: "Espace de coworking lumineux face au lac avec fibre optique, postes PC équipés et salle de réunion." },
+          { name: "Bibliothèque Centrale de Tunis", neighborhood: "Avenue de Londres, Tunis", category: "Bibliothèque", scene: "quiet-library", totalSeats: 48, availableSeats: 21, totalPcs: 10, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 20h00", lat: 36.8012, lng: 10.1795, description: "Salle de lecture calme et lumineuse avec postes informatiques et espace révision." }
+        ]
+      },
+      {
+        gov: "Ariana", lat: 36.8665, lng: 10.1647,
+        spaces: [
+          { name: "Ennasr Work & Study Hub", neighborhood: "Avenue Hédi Nouira, Ennasr 2", category: "Coworking", scene: "pc-lab", totalSeats: 32, availableSeats: 11, totalPcs: 10, availablePcs: 4, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 5.0, hours: "08h00 - 00h00", lat: 36.8665, lng: 10.1647, description: "Espace prisé des étudiants d'Ennasr et El Menzah avec stations PC rapides." },
+          { name: "Café Étude La Soukra Roasters", neighborhood: "Route de La Soukra, Ariana", category: "Café Étude", scene: "coworking", totalSeats: 26, availableSeats: 12, totalPcs: 6, availablePcs: 3, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 4.0, hours: "07h30 - 22h30", lat: 36.8891, lng: 10.2412, description: "Café d'étude chaleureux avec café de spécialité, prises individuelles et coin PC." }
+        ]
+      },
+      {
+        gov: "Ben Arous", lat: 36.7435, lng: 10.2319,
+        spaces: [
+          { name: "El Mourouj Campus Cowork", neighborhood: "El Mourouj 1, Ben Arous", category: "Coworking", scene: "pc-lab", totalSeats: 30, availableSeats: 15, totalPcs: 12, availablePcs: 7, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 4.0, hours: "08h00 - 22h00", lat: 36.7318, lng: 10.2145, description: "Plateau étudiant à El Mourouj avec postes PC performants et zone silence." },
+          { name: "Café Bibliothèque Ezzahra", neighborhood: "Avenue Habib Bourguiba, Ezzahra", category: "Café Étude", scene: "quiet-library", totalSeats: 24, availableSeats: 11, totalPcs: 5, availablePcs: 2, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 3.5, hours: "08h00 - 21h30", lat: 36.7439, lng: 10.3083, description: "Coin café et lecture calme à deux pas de la gare d'Ezzahra." }
+        ]
+      },
+      {
+        gov: "Manouba", lat: 36.8101, lng: 10.0956,
+        spaces: [
+          { name: "Campus Manouba Innovation Hub", neighborhood: "Face au Campus Universitaire, La Manouba", category: "Coworking", scene: "pc-lab", totalSeats: 40, availableSeats: 18, totalPcs: 16, availablePcs: 8, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 3.5, hours: "07h30 - 23h00", lat: 36.8142, lng: 10.0628, description: "Pensé pour les étudiants de la Manouba : 16 PC disponibles et tarif étudiant." },
+          { name: "Bibliothèque & Salle Den Den", neighborhood: "Avenue de l'Indépendance, Den Den", category: "Bibliothèque", scene: "quiet-library", totalSeats: 35, availableSeats: 16, totalPcs: 6, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 19h30", lat: 36.7924, lng: 10.1112, description: "Salle de lecture silencieuse avec postes informatiques." }
+        ]
+      },
+      {
+        gov: "Nabeul", lat: 36.4561, lng: 10.7376,
+        spaces: [
+          { name: "Nabeul Cap Bon Study Lab", neighborhood: "Avenue Habib Bourguiba, Nabeul", category: "Coworking", scene: "pc-lab", totalSeats: 30, availableSeats: 13, totalPcs: 10, availablePcs: 5, wifi: 5, calm: "Silence absolu", outlets: "À chaque table", price: 4.0, hours: "08h00 - 23h00", lat: 36.4561, lng: 10.7376, description: "Espace équipé de postes PC et d'une zone silence au cœur de Nabeul." },
+          { name: "Café d'Étude Kélibia & Hammamet", neighborhood: "Centre-ville, Kélibia", category: "Café Étude", scene: "coworking", totalSeats: 24, availableSeats: 12, totalPcs: 5, availablePcs: 3, wifi: 4, calm: "Calme étudiant", outlets: "Nombreuses", price: 3.5, hours: "08h00 - 22h00", lat: 36.8475, lng: 11.1067, description: "Café d'étude lumineux avec Wi-Fi stable et ambiance propice aux révisions." }
+        ]
+      },
+      {
+        gov: "Bizerte", lat: 37.2744, lng: 9.8739,
+        spaces: [
+          { name: "Bizerte Marina Cowork", neighborhood: "Vieux Port & Corniche, Bizerte", category: "Coworking", scene: "coworking", totalSeats: 26, availableSeats: 11, totalPcs: 8, availablePcs: 4, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 4.5, hours: "08h00 - 22h00", lat: 37.2744, lng: 9.8739, description: "Espace lumineux près du port de Bizerte avec postes PC et fibre." },
+          { name: "Bibliothèque Municipale Bizerte", neighborhood: "Avenue Habib Bourguiba, Bizerte", category: "Bibliothèque", scene: "quiet-library", totalSeats: 32, availableSeats: 15, totalPcs: 6, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 19h00", lat: 37.2721, lng: 9.8712, description: "Salle de lecture calme pour réviser en solo." }
+        ]
+      },
+      {
+        gov: "Zaghouan", lat: 36.4029, lng: 10.1429,
+        spaces: [
+          { name: "Zaghouan Green Cowork", neighborhood: "Avenue de l'Environnement, Zaghouan", category: "Coworking", scene: "coworking", totalSeats: 20, availableSeats: 10, totalPcs: 6, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "À chaque table", price: 3.5, hours: "08h30 - 21h00", lat: 36.4029, lng: 10.1429, description: "Cadre paisible à Zaghouan avec postes PC disponibles." },
+          { name: "Médiathèque Temple des Eaux", neighborhood: "Centre Culturel, Zaghouan", category: "Bibliothèque", scene: "quiet-library", totalSeats: 25, availableSeats: 14, totalPcs: 5, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 18h30", lat: 36.4011, lng: 10.1465, description: "Bibliothèque et salle d'étude silencieuse." }
+        ]
+      },
+      {
+        gov: "Béja", lat: 36.7256, lng: 9.1817,
+        spaces: [
+          { name: "Béja Nord-Ouest Tech Hub", neighborhood: "Avenue Habib Bourguiba, Béja", category: "Coworking", scene: "pc-lab", totalSeats: 24, availableSeats: 12, totalPcs: 8, availablePcs: 5, wifi: 4, calm: "Calme étudiant", outlets: "À chaque table", price: 3.5, hours: "08h00 - 21h30", lat: 36.7256, lng: 9.1817, description: "Espace de coworking équipé de postes PC au centre de Béja." },
+          { name: "Bibliothèque & Café Étude Béja", neighborhood: "Centre-ville, Béja", category: "Bibliothèque", scene: "quiet-library", totalSeats: 26, availableSeats: 15, totalPcs: 6, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h00 - 20h00", lat: 36.7291, lng: 9.1842, description: "Espace de lecture calme et studieux." }
+        ]
+      },
+      {
+        gov: "Jendouba", lat: 36.5011, lng: 8.7802,
+        spaces: [
+          { name: "Jendouba Campus Coworking", neighborhood: "Avenue de l'UMA, Jendouba", category: "Coworking", scene: "pc-lab", totalSeats: 30, availableSeats: 14, totalPcs: 10, availablePcs: 6, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 3.0, hours: "08h00 - 22h00", lat: 36.5011, lng: 8.7802, description: "Espace connecté proche du pôle universitaire de Jendouba." },
+          { name: "Tabarka Coral Study Café", neighborhood: "Avenue Habib Bourguiba, Tabarka", category: "Café Étude", scene: "coworking", totalSeats: 22, availableSeats: 10, totalPcs: 5, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 3.5, hours: "08h30 - 21h30", lat: 36.9544, lng: 8.7580, description: "Café d'étude calme et lumineux à Tabarka." }
+        ]
+      },
+      {
+        gov: "Le Kef", lat: 36.1742, lng: 8.7049,
+        spaces: [
+          { name: "Sicca Veneria Cowork", neighborhood: "Place de l'Indépendance, Le Kef", category: "Coworking", scene: "coworking", totalSeats: 22, availableSeats: 11, totalPcs: 7, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "À chaque table", price: 3.0, hours: "08h00 - 21h00", lat: 36.1742, lng: 8.7049, description: "Espace de travail calme sur les hauteurs du Kef." },
+          { name: "Bibliothèque Régionale du Kef", neighborhood: "Centre-ville, Le Kef", category: "Bibliothèque", scene: "quiet-library", totalSeats: 28, availableSeats: 16, totalPcs: 6, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 19h30", lat: 36.1765, lng: 8.7091, description: "Salle de lecture silencieuse idéale pour les révisions." }
+        ]
+      },
+      {
+        gov: "Siliana", lat: 36.0849, lng: 9.3708,
+        spaces: [
+          { name: "Siliana Study & Innovation", neighborhood: "Avenue Taïeb Mhiri, Siliana", category: "Coworking", scene: "pc-lab", totalSeats: 22, availableSeats: 12, totalPcs: 8, availablePcs: 5, wifi: 4, calm: "Calme étudiant", outlets: "À chaque table", price: 3.0, hours: "08h00 - 21h00", lat: 36.0849, lng: 9.3708, description: "Espace moderne dédié aux étudiants de Siliana avec PC." },
+          { name: "Médiathèque Makthar", neighborhood: "Centre-ville, Makthar", category: "Bibliothèque", scene: "quiet-library", totalSeats: 20, availableSeats: 11, totalPcs: 4, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 18h30", lat: 35.8578, lng: 9.2008, description: "Salle de lecture calme et lumineuse." }
+        ]
+      },
+      {
+        gov: "Sousse", lat: 35.8365, lng: 10.6105,
+        spaces: [
+          { name: "Sousse Tech & Study Hub", neighborhood: "Boulevard Yasser Arafat, Sahloul 2", category: "Coworking", scene: "pc-lab", totalSeats: 38, availableSeats: 15, totalPcs: 14, availablePcs: 6, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 4.5, hours: "08h00 - 01h00", lat: 35.8365, lng: 10.6105, description: "Hub étudiant à Sahloul avec 14 PC et ouverture tardive." },
+          { name: "Café Étude Boujaafar", neighborhood: "Avenue Habib Bourguiba, Sousse", category: "Café Étude", scene: "coworking", totalSeats: 28, availableSeats: 12, totalPcs: 6, availablePcs: 3, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 4.0, hours: "07h30 - 23h30", lat: 35.8295, lng: 10.6406, description: "Café d'étude agréable près de la corniche avec prises et Wi-Fi rapide." }
+        ]
+      },
+      {
+        gov: "Monastir", lat: 35.7643, lng: 10.8113,
+        spaces: [
+          { name: "Ruspina Coworking & PC Lab", neighborhood: "Route de la Corniche, Monastir", category: "Coworking", scene: "pc-lab", totalSeats: 34, availableSeats: 13, totalPcs: 12, availablePcs: 5, wifi: 5, calm: "Silence absolu", outlets: "À chaque table", price: 4.0, hours: "08h00 - 00h00", lat: 35.7771, lng: 10.8262, description: "12 postes PC et zone silence près des facultés de Monastir." },
+          { name: "Stah Jabeur Campus Café", neighborhood: "Quartier Stah Jabeur, Monastir", category: "Café Étude", scene: "coworking", totalSeats: 26, availableSeats: 11, totalPcs: 6, availablePcs: 3, wifi: 4, calm: "Calme étudiant", outlets: "Nombreuses", price: 3.0, hours: "07h00 - 23h00", lat: 35.7643, lng: 10.8113, description: "Café d'étude étudiant avec multiprises et tarifs doux." }
+        ]
+      },
+      {
+        gov: "Mahdia", lat: 35.5047, lng: 11.0622,
+        spaces: [
+          { name: "Mahdia Cap Africa Cowork", neighborhood: "Zone Touristique Hiboun, Mahdia", category: "Coworking", scene: "coworking", totalSeats: 26, availableSeats: 12, totalPcs: 8, availablePcs: 4, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 4.0, hours: "08h00 - 22h00", lat: 35.5245, lng: 11.0412, description: "Espace proche du pôle universitaire d'Hiboun Mahdia." },
+          { name: "Bibliothèque & Café Mahdia", neighborhood: "Centre-ville, Mahdia", category: "Bibliothèque", scene: "quiet-library", totalSeats: 24, availableSeats: 13, totalPcs: 5, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.5, hours: "08h00 - 20h30", lat: 35.5047, lng: 11.0622, description: "Salle calme au centre de Mahdia pour étudier sereinement." }
+        ]
+      },
+      {
+        gov: "Sfax", lat: 34.7406, lng: 10.7603,
+        spaces: [
+          { name: "Sfax Innovation & Tech Loft", neighborhood: "Route de Tunis Km 2, Sfax", category: "Coworking", scene: "pc-lab", totalSeats: 42, availableSeats: 16, totalPcs: 15, availablePcs: 7, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 4.5, hours: "08h00 - 00h00", lat: 34.7568, lng: 10.7542, description: "Grand espace à Sfax avec 15 stations PC et salle projet." },
+          { name: "Café Étude Bab Bhar Sfax", neighborhood: "Bab Bhar, Sfax", category: "Café Étude", scene: "coworking", totalSeats: 26, availableSeats: 11, totalPcs: 6, availablePcs: 3, wifi: 4, calm: "Calme étudiant", outlets: "Nombreuses", price: 3.5, hours: "07h30 - 23h00", lat: 34.7365, lng: 10.7618, description: "Café d'étude convivial et calme au centre de Sfax." }
+        ]
+      },
+      {
+        gov: "Kairouan", lat: 35.6781, lng: 10.0963,
+        spaces: [
+          { name: "Kairouan Aghlabide Cowork", neighborhood: "Avenue de la République, Kairouan", category: "Coworking", scene: "pc-lab", totalSeats: 26, availableSeats: 13, totalPcs: 8, availablePcs: 4, wifi: 4, calm: "Calme étudiant", outlets: "À chaque table", price: 3.0, hours: "08h00 - 22h00", lat: 35.6781, lng: 10.0963, description: "Espace climatisé avec 8 postes PC à Kairouan." },
+          { name: "Bibliothèque Rakkada Kairouan", neighborhood: "Route de Rakkada, Kairouan", category: "Bibliothèque", scene: "quiet-library", totalSeats: 28, availableSeats: 15, totalPcs: 6, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h00 - 20h00", lat: 35.6542, lng: 10.0812, description: "Salle de lecture silencieuse proche des instituts." }
+        ]
+      },
+      {
+        gov: "Kasserine", lat: 35.1676, lng: 8.8365,
+        spaces: [
+          { name: "Cillium Tech & Cowork", neighborhood: "Avenue Habib Bourguiba, Kasserine", category: "Coworking", scene: "pc-lab", totalSeats: 24, availableSeats: 12, totalPcs: 8, availablePcs: 5, wifi: 4, calm: "Calme étudiant", outlets: "À chaque table", price: 3.0, hours: "08h00 - 21h30", lat: 35.1676, lng: 8.8365, description: "Espace équipé de postes PC au centre de Kasserine." },
+          { name: "Bibliothèque Sbeitla", neighborhood: "Avenue de l'Environnement, Sbeitla", category: "Bibliothèque", scene: "quiet-library", totalSeats: 22, availableSeats: 13, totalPcs: 4, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 19h30", lat: 35.2297, lng: 9.1294, description: "Espace calme et lumineux pour les révisions." }
+        ]
+      },
+      {
+        gov: "Sidi Bouzid", lat: 35.0382, lng: 9.4849,
+        spaces: [
+          { name: "Sidi Bouzid Digital Cowork", neighborhood: "Avenue Habib Bourguiba, Sidi Bouzid", category: "Coworking", scene: "pc-lab", totalSeats: 25, availableSeats: 14, totalPcs: 9, availablePcs: 5, wifi: 4, calm: "Calme étudiant", outlets: "À chaque table", price: 3.0, hours: "08h00 - 22h00", lat: 35.0382, lng: 9.4849, description: "Espace moderne proche de la faculté avec 9 PC." },
+          { name: "Café Étude Sidi Bouzid", neighborhood: "Quartier Universitaire, Sidi Bouzid", category: "Café Étude", scene: "coworking", totalSeats: 20, availableSeats: 9, totalPcs: 4, availablePcs: 2, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.5, hours: "08h00 - 21h00", lat: 35.0415, lng: 9.4920, description: "Ambiance studieuse et calme." }
+        ]
+      },
+      {
+        gov: "Gabès", lat: 33.8815, lng: 10.0982,
+        spaces: [
+          { name: "Gabès Oasis Tech Coworking", neighborhood: "Quartier Zrig, Gabès", category: "Coworking", scene: "pc-lab", totalSeats: 34, availableSeats: 15, totalPcs: 12, availablePcs: 6, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 3.5, hours: "08h00 - 23h00", lat: 33.8545, lng: 10.1045, description: "Près du pôle universitaire de Zrig Gabès avec 12 PC." },
+          { name: "Café d'Étude Gabès Centre", neighborhood: "Avenue Farhat Hached, Gabès", category: "Café Étude", scene: "coworking", totalSeats: 24, availableSeats: 10, totalPcs: 5, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 3.0, hours: "08h00 - 22h00", lat: 33.8815, lng: 10.0982, description: "Espace climatisé et calme au centre-ville de Gabès." }
+        ]
+      },
+      {
+        gov: "Médenine", lat: 33.3549, lng: 10.5055,
+        spaces: [
+          { name: "Djerba Houmt Souk Cowork", neighborhood: "Centre Houmt Souk, Djerba", category: "Coworking", scene: "coworking", totalSeats: 28, availableSeats: 12, totalPcs: 8, availablePcs: 4, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 4.5, hours: "08h00 - 22h30", lat: 33.8750, lng: 10.8575, description: "Espace lumineux à Houmt Souk avec postes PC." },
+          { name: "Café Étude Zarzis & Médenine", neighborhood: "Avenue Habib Bourguiba, Médenine", category: "Café Étude", scene: "pc-lab", totalSeats: 24, availableSeats: 12, totalPcs: 6, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 3.0, hours: "08h00 - 21h30", lat: 33.3549, lng: 10.5055, description: "Espace calme équipé de postes informatiques." }
+        ]
+      },
+      {
+        gov: "Tataouine", lat: 32.9297, lng: 10.4518,
+        spaces: [
+          { name: "Tataouine Ksar Digital Hub", neighborhood: "Avenue Habib Bourguiba, Tataouine", category: "Coworking", scene: "pc-lab", totalSeats: 22, availableSeats: 11, totalPcs: 8, availablePcs: 5, wifi: 4, calm: "Calme étudiant", outlets: "À chaque table", price: 3.0, hours: "08h00 - 21h30", lat: 32.9297, lng: 10.4518, description: "Espace climatisé avec 8 PC disponibles à Tataouine." },
+          { name: "Médiathèque Saharienne Tataouine", neighborhood: "Quartier Administratif, Tataouine", category: "Bibliothèque", scene: "quiet-library", totalSeats: 24, availableSeats: 14, totalPcs: 4, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 19h00", lat: 32.9332, lng: 10.4485, description: "Salle de lecture silencieuse." }
+        ]
+      },
+      {
+        gov: "Gafsa", lat: 34.4250, lng: 8.7842,
+        spaces: [
+          { name: "Gafsa Campus Tech Cowork", neighborhood: "Sidi Ahmed Zarrouk, Gafsa", category: "Coworking", scene: "pc-lab", totalSeats: 32, availableSeats: 15, totalPcs: 12, availablePcs: 6, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 3.0, hours: "08h00 - 22h30", lat: 34.4125, lng: 8.7985, description: "Face au campus de Sidi Ahmed Zarrouk avec 12 PC." },
+          { name: "Café d'Étude Gafsa Centre", neighborhood: "Centre-ville, Gafsa", category: "Café Étude", scene: "coworking", totalSeats: 22, availableSeats: 10, totalPcs: 4, availablePcs: 2, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.5, hours: "08h00 - 21h30", lat: 34.4250, lng: 8.7842, description: "Café d'étude calme au centre de Gafsa." }
+        ]
+      },
+      {
+        gov: "Tozeur", lat: 33.9197, lng: 8.1335,
+        spaces: [
+          { name: "Tozeur Palmeraie Cowork", neighborhood: "Avenue Aboulkacem Chebbi, Tozeur", category: "Coworking", scene: "coworking", totalSeats: 22, availableSeats: 11, totalPcs: 6, availablePcs: 4, wifi: 5, calm: "Silence absolu", outlets: "À chaque table", price: 4.0, hours: "08h00 - 22h00", lat: 33.9197, lng: 8.1335, description: "Espace calme à Tozeur avec postes PC." },
+          { name: "Bibliothèque & Café Nefta", neighborhood: "Centre-ville, Nefta", category: "Bibliothèque", scene: "quiet-library", totalSeats: 20, availableSeats: 10, totalPcs: 4, availablePcs: 2, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.5, hours: "08h30 - 20h00", lat: 33.8731, lng: 7.8777, description: "Salle de lecture paisible à Nefta." }
+        ]
+      },
+      {
+        gov: "Kébili", lat: 33.7044, lng: 8.9690,
+        spaces: [
+          { name: "Kébili Nefzaoua Coworking", neighborhood: "Avenue Habib Bourguiba, Kébili", category: "Coworking", scene: "pc-lab", totalSeats: 24, availableSeats: 12, totalPcs: 8, availablePcs: 5, wifi: 4, calm: "Calme étudiant", outlets: "À chaque table", price: 3.0, hours: "08h00 - 21h30", lat: 33.7044, lng: 8.9690, description: "Espace équipé de 8 postes PC au centre de Kébili." },
+          { name: "Café Étude Douz Sahara", neighborhood: "Place du Festival, Douz", category: "Café Étude", scene: "quiet-library", totalSeats: 20, availableSeats: 11, totalPcs: 4, availablePcs: 3, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.5, hours: "08h30 - 21h00", lat: 33.4663, lng: 9.0203, description: "Espace calme à Douz avec Wi-Fi et postes de travail." }
+        ]
+      }
+    ];
+
+    function ratingBadge(r) {
+      return r != null ? `★ ${r}` : "Nouveau";
+    }
+
+    function wifiText(sp) {
+      return sp.wifi ? `${sp.wifi}/5` : "oui";
+    }
+
+    function spaceImageHTML(sp, idx = 0) {
+      const catList = CATEGORY_PHOTOS[sp.category] || CATEGORY_PHOTOS["Coworking"];
+      const url = (sp.photos && sp.photos[idx]) || catList[idx % catList.length];
+      const svg = getExplicitSpaceIllustrationSVG(sp.scene, sp.colors[0], sp.colors[1], sp.name);
+      const alt = String(sp.name).replace(/"/g, "&quot;");
+      return `<img src="${url}" alt="Photo de ${alt}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="spaceImgFallback(this, ${sp.id})" />`;
+    }
+
+    function spaceImgFallback(img, spaceId) {
+      const sp = state.spaces.find((s) => s.id === spaceId);
+      if (!sp) return;
+      const holder = document.createElement("div");
+      holder.className = "w-full h-full";
+      holder.innerHTML = getExplicitSpaceIllustrationSVG(sp.scene, sp.colors[0], sp.colors[1], sp.name);
+      img.replaceWith(holder);
+    }
+
+    function buildInitialSpaces() {
+      const list = [];
+      let idCounter = 1;
+      const palettes = [
+        ["#6D28D9", "#4C1D95"],
+        ["#5B21B6", "#311042"],
+        ["#7C3AED", "#4C1D95"]
+      ];
+      GOVERNORATES_CONFIG.forEach((entry) => {
+        entry.spaces.forEach((sp) => {
+          const pal = palettes[idCounter % palettes.length];
+          list.push({
+            id: idCounter++,
+            city: entry.gov,
+            rating: Number((4.6 + ((idCounter % 4) * 0.1)).toFixed(1)),
+            colors: pal,
+            ...sp
+          });
+        });
+      });
+      return list;
+    }
+
+    const STORAGE_KEYS = {
+      THEME: "studyspot_violet_theme",
+      FAVORITES: "studyspot_violet_favorites",
+      BOOKINGS: "studyspot_violet_bookings",
+      AVAILABILITY: "studyspot_violet_availability"
+    };
+
+    const state = {
+      spaces: [],
+      favorites: [],
+      bookings: [],
+      activeMood: "silence",
+      moodOffset: 0,
+      selectedSpaceForBooking: null,
+      draftReservation: null,
+      filters: {
+        search: "",
+        city: "all",
+        category: "all",
+        availability: "all",
+        sort: "rating-desc"
+      }
+    };
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      applyTheme(saved || "light");
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(STORAGE_KEYS.THEME, theme);
+      document.getElementById("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = theme === "dark" ? "Clair" : "Sombre";
+    }
+
+    function loadData() {
+      state.spaces = buildInitialSpaces();
+
+      try {
+        const savedAvail = JSON.parse(localStorage.getItem(STORAGE_KEYS.AVAILABILITY) || "{}");
+        state.spaces.forEach((sp) => {
+          if (savedAvail[sp.id]) {
+            sp.availableSeats = Math.max(0, Math.min(sp.totalSeats, savedAvail[sp.id].availableSeats));
+            sp.availablePcs = Math.max(0, Math.min(sp.totalPcs, savedAvail[sp.id].availablePcs));
+          }
+        });
+      } catch (e) {}
+
+      try {
+        const favs = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || "[]");
+        state.favorites = Array.isArray(favs) ? favs : [];
+      } catch (e) {
+        state.favorites = [];
+      }
+
+      try {
+        const bks = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS) || "[]");
+        state.bookings = Array.isArray(bks) ? bks : [];
+      } catch (e) {
+        state.bookings = [];
+      }
+
+      updateGlobalCounters();
+    }
+
+    function saveAvailabilityState() {
+      const map = {};
+      state.spaces.forEach((sp) => {
+        map[sp.id] = {
+          availableSeats: sp.availableSeats,
+          availablePcs: sp.availablePcs
+        };
+      });
+      try {
+        localStorage.setItem(STORAGE_KEYS.AVAILABILITY, JSON.stringify(map));
+      } catch (e) {}
+      updateGlobalCounters();
+    }
+
+    function updateGlobalCounters() {
+      const totalSeats = state.spaces.reduce((acc, s) => acc + s.availableSeats, 0);
+      const totalPcs = state.spaces.reduce((acc, s) => acc + s.availablePcs, 0);
+
+      document.getElementById("statTotalSpaces").textContent = state.spaces.length;
+      document.getElementById("statAvailableSeats").textContent = totalSeats;
+      document.getElementById("statAvailablePcs").textContent = totalPcs;
+      document.getElementById("favoritesBadge").textContent = state.favorites.length;
+      document.getElementById("navBookingsCount").textContent = state.bookings.length;
+      document.getElementById("headerBookingsBadge").textContent = state.bookings.length;
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const color =
+        type === "success"
+          ? "bg-emerald-600 text-white"
+          : type === "warning"
+          ? "bg-amber-600 text-white"
+          : "bg-indigo-700 text-white";
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 animate-pop ${color}`;
+      toast.innerHTML = `<span>${msg}</span><button type="button" class="opacity-80 hover:opacity-100 font-bold">✕</button>`;
+      toast.querySelector("button").addEventListener("click", () => toast.remove());
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.isConnected) toast.remove(); }, 3400);
+    }
+
+    function navigateToView(viewName) {
+      ["home", "reservation", "payment", "bookings"].forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle("hidden", v !== viewName);
+      });
+      if (viewName === "bookings") renderMyBookingsView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToCatalogue() {
+      navigateToView("home");
+      setTimeout(() => {
+        document.getElementById("catalogue-spots")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function quickFilterCategory(category) {
+      state.filters.category = category;
+      const sel = document.getElementById("categoryFilter");
+      if (sel) sel.value = category;
+      renderSpacesGrid();
+      scrollToCatalogue();
+    }
+
+    /* ==========================================================================
+       MODE EXPRESS
+       ========================================================================== */
+    function getMoodSpaces(mood) {
+      const available = state.spaces.filter((s) => s.availableSeats > 0);
+      if (mood === "silence") return available.filter((s) => s.calm === "Silence absolu" || s.category === "Bibliothèque");
+      if (mood === "pc") return available.filter((s) => s.availablePcs > 0).sort((a, b) => b.availablePcs - a.availablePcs);
+      if (mood === "groupe") return available.filter((s) => s.category === "Coworking");
+      if (mood === "budget") return [...available].sort((a, b) => a.price - b.price);
+      return available;
+    }
+
+    function renderRecommendedCard() {
+      const box = document.getElementById("recommendedSpotCard");
+      const list = getMoodSpaces(state.activeMood);
+      const spot = list[state.moodOffset % list.length] || state.spaces[0];
+      if (!spot) return;
+
+      box.innerHTML = `
+        <div class="animate-pop flex flex-col justify-between h-full">
+          <div>
+            <div class="h-28 rounded-2xl overflow-hidden relative mb-3">
+              ${spaceImageHTML(spot)}
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#FAF7F2] text-[#24153B] text-[11px] font-bold">
+                ${spot.city}
+              </span>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-[#24153B]/80 text-[#FAF7F2] text-[11px] font-bold">
+                ${ratingBadge(spot.rating)}
+              </span>
+            </div>
+
+            <h3 class="font-display text-base font-extrabold leading-snug">${spot.name}</h3>
+            <p class="text-[11px] text-muted truncate mt-0.5">${spot.neighborhood}</p>
+
+            <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+              <div class="p-2 rounded-xl surface-muted">
+                <p class="text-[10px] text-muted">Places libres</p>
+                <p class="font-bold text-emerald-600 dark:text-emerald-400">${spot.availableSeats} / ${spot.totalSeats}</p>
+              </div>
+              <div class="p-2 rounded-xl surface-muted">
+                <p class="text-[10px] text-muted">PC libres</p>
+                <p class="font-bold text-indigo-600 dark:text-indigo-400">💻 ${spot.availablePcs} / ${spot.totalPcs}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-2 flex gap-2">
+            <button
+              type="button"
+              onclick="startReservationFlow(${spot.id})"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition"
+            >
+              Réserver (${spot.price.toFixed(1)} DT)
+            </button>
+            <button
+              type="button"
+              onclick="openSpotDetailModal(${spot.id})"
+              class="py-2.5 px-3 rounded-xl surface-muted hover:border-indigo-500 text-xs font-bold transition"
+              title="Voir carte GPS & photos"
+            >
+              📍 Map
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       CATALOGUE
+       ========================================================================== */
+    function getFilteredSpaces() {
+      const q = state.filters.search.trim().toLowerCase();
+      const filtered = state.spaces.filter((sp) => {
+        const matchCity = state.filters.city === "all" || sp.city === state.filters.city;
+        const matchCat = state.filters.category === "all" || sp.category === state.filters.category;
+        const matchAvail =
+          state.filters.availability === "all" ||
+          (state.filters.availability === "seats" && sp.availableSeats > 0) ||
+          (state.filters.availability === "pcs" && sp.availablePcs > 0);
+        const hay = `${sp.name} ${sp.city} ${sp.neighborhood} ${sp.category} ${sp.calm} ${sp.description}`.toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        return matchCity && matchCat && matchAvail && matchQuery;
+      });
+
+      filtered.sort((a, b) => {
+        if (state.filters.sort === "price-asc") return a.price - b.price;
+        if (state.filters.sort === "seats-desc") return b.availableSeats - a.availableSeats;
+        if (state.filters.sort === "pcs-desc") return b.availablePcs - a.availablePcs;
+        return (b.rating ?? 5) - (a.rating ?? 5);
+      });
+
+      return filtered;
+    }
+
+    function renderSpacesGrid() {
+      const grid = document.getElementById("spotsGrid");
+      const emptyBox = document.getElementById("emptyResultsBox");
+      const countText = document.getElementById("resultsCountText");
+      const list = getFilteredSpaces();
+
+      countText.textContent =
+        list.length === 0
+          ? "0 espace trouvé"
+          : list.length === 1
+          ? "1 espace trouvé"
+          : `Affichage de ${list.length} espaces en Tunisie`;
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        emptyBox.classList.remove("hidden");
+        return;
+      }
+
+      emptyBox.classList.add("hidden");
+
+      grid.innerHTML = list
+        .map((sp) => {
+          const isFav = state.favorites.includes(sp.id);
+          const seatPercent = Math.round((sp.availableSeats / sp.totalSeats) * 100);
+          const pcPercent = sp.totalPcs > 0 ? Math.round((sp.availablePcs / sp.totalPcs) * 100) : 0;
+          const isSoldOut = sp.availableSeats === 0;
+
+          return `
+            <article class="surface-card surface-card-hover rounded-3xl overflow-hidden flex flex-col justify-between animate-pop">
+              <div>
+                <div onclick="openSpotDetailModal(${sp.id})" class="relative h-44 overflow-hidden cursor-pointer group">
+                  ${spaceImageHTML(sp)}
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#171024]/80 via-[#171024]/20 to-transparent"></div>
+
+                  <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                    <span class="px-3 py-1 rounded-full bg-[#FAF7F2] text-[#24153B] text-xs font-bold shadow-2xs">
+                      ${sp.city}
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-[#24153B]/80 text-[#FAF7F2] text-[11px] font-semibold">
+                      ${sp.category}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="toggleFavorite(${sp.id}, event)"
+                    class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FAF7F2] hover:bg-white flex items-center justify-center shadow-sm transition"
+                    aria-label="Ajouter aux favoris"
+                  >
+                    <span class="${isFav ? "text-indigo-600" : "text-slate-500"} text-base">${isFav ? "♥" : "♡"}</span>
+                  </button>
+
+                  <div class="absolute bottom-3 left-3.5 right-3.5 text-[#FAF7F2]">
+                    <p class="text-[11px] text-[#FAF7F2]/85 truncate">📍 ${sp.neighborhood}</p>
+                    <h3 class="font-display text-lg font-extrabold leading-tight group-hover:text-[#DDD6FE] transition">
+                      ${sp.name}
+                    </h3>
+                  </div>
+                </div>
+
+                <div class="p-5 space-y-4">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-amber-500">${ratingBadge(sp.rating)} <span class="text-muted font-normal">• ${sp.calm}</span></span>
+                    <span class="font-display text-base font-extrabold text-indigo-600 dark:text-indigo-400">
+                      ${sp.price.toFixed(1)} DT <span class="text-[11px] font-normal text-muted">/ séance</span>
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-2.5 rounded-2xl surface-muted">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] text-muted">🪑 Places</span>
+                        <span class="font-bold ${sp.availableSeats > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600"}">
+                          ${sp.availableSeats}/${sp.totalSeats}
+                        </span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div class="h-full rounded-full ${sp.availableSeats > 0 ? "bg-emerald-500" : "bg-rose-500"}" style="width: ${seatPercent}%"></div>
+                      </div>
+                    </div>
+
+                    <div class="p-2.5 rounded-2xl surface-muted">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[11px] text-muted">💻 PC libres</span>
+                        <span class="font-bold ${sp.availablePcs > 0 ? "text-indigo-600 dark:text-indigo-400" : "text-muted"}">
+                          ${sp.availablePcs}/${sp.totalPcs}
+                        </span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div class="h-full rounded-full bg-indigo-500" style="width: ${pcPercent}%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between text-xs text-muted pt-1">
+                    <span>📶 Wi-Fi ${wifiText(sp)} • 🔌 Prises</span>
+                    <span>🕒 ${sp.hours}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-5 pb-5 flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openSpotDetailModal(${sp.id})"
+                  class="py-2.5 px-3.5 rounded-xl surface-muted hover:border-indigo-500 text-xs font-bold transition flex items-center gap-1"
+                >
+                  <span>🗺️ Carte &amp; Infos</span>
+                </button>
+
+                <button
+                  type="button"
+                  ${isSoldOut ? "disabled" : ""}
+                  onclick="startReservationFlow(${sp.id})"
+                  class="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition shadow-2xs ${
+                    isSoldOut
+                      ? "bg-slate-300 dark:bg-slate-700 text-slate-500 cursor-not-allowed"
+                      : "bg-indigo-600 hover:bg-indigo-700 text-white"
+                  }"
+                >
+                  ${isSoldOut ? "Complet" : "Réserver ma place →"}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    /* ==========================================================================
+       MODALE DÉTAILLÉE + CARTE GPS
+       ========================================================================== */
+    function openSpotDetailModal(spaceId) {
+      const sp = state.spaces.find((s) => s.id === spaceId);
+      if (!sp) return;
+
+      const modal = document.getElementById("spotDetailModal");
+      const content = document.getElementById("spotDetailContent");
+      const delta = 0.012;
+      const bbox = `${sp.lng - delta},${sp.lat - delta},${sp.lng + delta},${sp.lat + delta}`;
+      const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${sp.lat},${sp.lng}`;
+      const externalMapsUrl = `https://www.openstreetmap.org/?mlat=${sp.lat}&mlon=${sp.lng}#map=16/${sp.lat}/${sp.lng}`;
+
+      content.innerHTML = `
+        <div class="relative">
+          <button
+            type="button"
+            onclick="closeSpotDetailModal()"
+            class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-[#171024]/80 hover:bg-[#171024] text-white flex items-center justify-center font-bold transition"
+            aria-label="Fermer"
+          >
+            ✕
+          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 bg-violet-950">
+            <div class="h-44 sm:h-52 relative overflow-hidden">
+              ${spaceImageHTML(sp, 0)}
+              <span class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-[#171024]/75 text-white text-[11px] font-semibold">
+                📸 ${sp.category}
+              </span>
+            </div>
+            <div class="h-44 sm:h-52 relative overflow-hidden">
+              ${spaceImageHTML(sp, 1)}
+              <span class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-[#171024]/75 text-white text-[11px] font-semibold">
+                💻 ${sp.availablePcs}/${sp.totalPcs} PC libres
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-5 max-h-[72vh] overflow-y-auto">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-xs font-bold">
+                  ${sp.city} • ${sp.category}
+                </span>
+                <span class="text-xs font-bold text-amber-500">★ ${sp.rating} / 5</span>
+              </div>
+              <h2 id="detailModalTitle" class="font-display text-2xl font-extrabold mt-1.5">${sp.name}</h2>
+              <p class="text-xs sm:text-sm text-muted">📍 ${sp.neighborhood} • 🕒 ${sp.hours}</p>
+            </div>
+
+            <div class="text-left sm:text-right">
+              <p class="font-display text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                ${sp.price.toFixed(1)} DT
+              </p>
+              <p class="text-xs text-muted">Tarif par séance étudiante</p>
+            </div>
+          </div>
+
+          <p class="text-sm text-muted leading-relaxed">${sp.description}</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-2xl surface-muted">
+              <p class="text-muted">Places libres</p>
+              <p class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">
+                ${sp.availableSeats} / ${sp.totalSeats}
+              </p>
+            </div>
+            <div class="p-3 rounded-2xl surface-muted">
+              <p class="text-muted">PC disponibles</p>
+              <p class="font-extrabold text-sm text-indigo-600 dark:text-indigo-400 mt-0.5">
+                💻 ${sp.availablePcs} / ${sp.totalPcs}
+              </p>
+            </div>
+            <div class="p-3 rounded-2xl surface-muted">
+              <p class="text-muted">Débit Wi-Fi</p>
+              <p class="font-extrabold text-sm mt-0.5">📶 ${wifiText(sp)}</p>
+            </div>
+            <div class="p-3 rounded-2xl surface-muted">
+              <p class="text-muted">Ambiance</p>
+              <p class="font-extrabold text-sm mt-0.5">${sp.calm}</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-sm font-bold">🗺️ Localisation GPS exacte</h3>
+              <a
+                href="${externalMapsUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+              >
+                Ouvrir l'itinéraire GPS ↗
+              </a>
+            </div>
+            <div class="w-full h-48 rounded-2xl overflow-hidden border" style="border-color: var(--border-subtle);">
+              <iframe
+                title="Carte GPS de ${sp.name}"
+                src="${osmEmbedUrl}"
+                class="w-full h-full border-0"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+            <button
+              type="button"
+              onclick="closeSpotDetailModal()"
+              class="px-4 py-2.5 rounded-xl surface-muted text-xs sm:text-sm font-semibold"
+            >
+              Fermer
+            </button>
+            <button
+              type="button"
+              ${sp.availableSeats === 0 ? "disabled" : ""}
+              onclick="closeSpotDetailModal(); startReservationFlow(${sp.id});"
+              class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition"
+            >
+              ${sp.availableSeats === 0 ? "Complet" : "Réserver ma place maintenant →"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSpotDetailModal() {
+      const modal = document.getElementById("spotDetailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    /* ==========================================================================
+       RÉSERVATION + PAIEMENT + TICKETS (AVEC VÉRIFICATION DISPONIBILITÉ)
+       ========================================================================== */
+    function startReservationFlow(spaceId) {
+      const sp = state.spaces.find((s) => s.id === spaceId);
+      if (!sp) return;
+      if (sp.availableSeats <= 0) {
+        showToast("Aucune place libre dans cet espace pour le moment.", "warning");
+        return;
+      }
+      state.selectedSpaceForBooking = sp;
+      renderReservationPage(sp);
+      navigateToView("reservation");
+    }
+
+    function renderReservationPage(sp) {
+      const container = document.getElementById("reservationContainer");
+      const draft = state.draftReservation && state.draftReservation.spaceId === sp.id ? state.draftReservation : {};
+      const pcSupplement = 2.0;
+
+      container.innerHTML = `
+        <div class="lg:col-span-7 surface-card rounded-3xl p-6 sm:p-8">
+          <div class="mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              Étape 1 sur 2 • Vérification en direct (${sp.availableSeats} places libres)
+            </span>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">
+              Réserver ma place au coworking
+            </h1>
+            <p class="text-xs sm:text-sm text-muted mt-1">
+              Renseigne tes informations étudiant et ton heure d'arrivée pour bloquer ta place immédiatement.
+            </p>
+          </div>
+
+          <form id="studentReservationForm" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="resLastName" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Nom *</label>
+                <input id="resLastName" type="text" required value="${draft.lastName || ""}" placeholder="Ex: Ben Salah" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="resFirstName" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Prénom *</label>
+                <input id="resFirstName" type="text" required value="${draft.firstName || ""}" placeholder="Ex: Yasmine" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="resEmail" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Adresse E-mail *</label>
+                <input id="resEmail" type="email" required value="${draft.email || ""}" placeholder="yasmine@etudiant.tn" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="resPassword" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Mot de passe d'accès *</label>
+                <input id="resPassword" type="password" required minlength="4" value="${draft.password || ""}" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="resArrivalTime" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Heure d'arrivée *</label>
+                <input id="resArrivalTime" type="time" required value="${draft.arrivalTime || "09:30"}" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="resDuration" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Durée de la session</label>
+                <select id="resDuration" onchange="updateReservationPricePreview(${sp.price}, ${pcSupplement})" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500">
+                  <option value="1" ${draft.duration === "1" ? "selected" : ""}>1 Séance (Demi-journée) — ${sp.price.toFixed(1)} DT</option>
+                  <option value="2" ${draft.duration === "2" ? "selected" : ""}>Journée complète (2 séances) — ${(sp.price * 1.8).toFixed(1)} DT</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl surface-muted flex items-start justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <input
+                  id="resNeedPc"
+                  type="checkbox"
+                  ${sp.availablePcs <= 0 ? "disabled" : ""}
+                  ${draft.needPc && sp.availablePcs > 0 ? "checked" : ""}
+                  onchange="updateReservationPricePreview(${sp.price}, ${pcSupplement})"
+                  class="mt-1 w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+                />
+                <label for="resNeedPc" class="cursor-pointer">
+                  <span class="block text-sm font-bold">💻 Réserver aussi un poste PC (+${pcSupplement.toFixed(1)} DT)</span>
+                  <span class="block text-xs text-muted mt-0.5">
+                    ${sp.availablePcs > 0 ? `${sp.availablePcs} poste(s) PC disponible(s) actuellement.` : "Aucun poste PC libre actuellement."}
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div id="resErrorBox" class="hidden p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-xs font-semibold text-rose-600"></div>
+
+            <div class="pt-2 flex justify-end">
+              <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition">
+                Continuer vers le paiement →
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="lg:col-span-5 surface-card rounded-3xl overflow-hidden">
+          <div class="h-40 relative">
+            ${spaceImageHTML(sp)}
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FAF7F2] text-[#24153B] text-xs font-bold">${sp.city}</span>
+          </div>
+          <div class="p-6 space-y-4">
+            <div>
+              <h2 class="font-display text-xl font-extrabold">${sp.name}</h2>
+              <p class="text-xs text-muted mt-0.5">📍 ${sp.neighborhood}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl surface-muted">
+                <p class="text-muted">Places restantes</p>
+                <p class="font-extrabold text-sm text-emerald-600 dark:text-emerald-400">${sp.availableSeats} / ${sp.totalSeats}</p>
+              </div>
+              <div class="p-3 rounded-2xl surface-muted">
+                <p class="text-muted">PC disponibles</p>
+                <p class="font-extrabold text-sm text-indigo-600 dark:text-indigo-400">💻 ${sp.availablePcs} / ${sp.totalPcs}</p>
+              </div>
+            </div>
+            <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border-subtle);">
+              <span class="text-xs font-bold uppercase tracking-wider text-muted">Total estimé</span>
+              <span id="resTotalPreview" class="font-display text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">${sp.price.toFixed(1)} DT</span>
+            </div>
+          </div>
+        </aside>
+      `;
+
+      updateReservationPricePreview(sp.price, pcSupplement);
+      document.getElementById("studentReservationForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleReservationFormSubmit(sp, pcSupplement);
+      });
+    }
+
+    function calculateReservationTotal(basePrice, durationCode, needPc, pcSupplement) {
+      const sessionCost = durationCode === "2" ? basePrice * 1.8 : basePrice;
+      return Number((sessionCost + (needPc ? pcSupplement : 0)).toFixed(2));
+    }
+
+    function updateReservationPricePreview(basePrice, pcSupplement) {
+      const dur = document.getElementById("resDuration")?.value || "1";
+      const needPc = Boolean(document.getElementById("resNeedPc")?.checked);
+      const total = calculateReservationTotal(basePrice, dur, needPc, pcSupplement);
+      const preview = document.getElementById("resTotalPreview");
+      if (preview) preview.textContent = `${total.toFixed(2)} DT`;
+    }
+
+    function handleReservationFormSubmit(sp, pcSupplement) {
+      const latestSpace = state.spaces.find((s) => s.id === sp.id) || sp;
+      const lastName = document.getElementById("resLastName").value.trim();
+      const firstName = document.getElementById("resFirstName").value.trim();
+      const email = document.getElementById("resEmail").value.trim();
+      const password = document.getElementById("resPassword").value.trim();
+      const arrivalTime = document.getElementById("resArrivalTime").value;
+      const duration = document.getElementById("resDuration").value;
+      const needPc = Boolean(document.getElementById("resNeedPc")?.checked);
+      const errBox = document.getElementById("resErrorBox");
+
+      if (latestSpace.availableSeats <= 0) {
+        errBox.textContent = "Désolé, plus aucune place libre n'est disponible dans cet espace.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (needPc && latestSpace.availablePcs <= 0) {
+        errBox.textContent = "Désolé, plus aucun poste PC n'est disponible dans cet espace.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (!lastName || !firstName || !email || !email.includes("@") || password.length < 4 || !arrivalTime) {
+        errBox.textContent = "Merci de remplir tous les champs obligatoires (Nom, Prénom, E-mail valide, Mot de passe de 4 caractères min. et Heure d'arrivée).";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      const totalAmount = calculateReservationTotal(latestSpace.price, duration, needPc, pcSupplement);
+
+      state.draftReservation = {
+        spaceId: latestSpace.id,
+        spaceName: latestSpace.name,
+        city: latestSpace.city,
+        neighborhood: latestSpace.neighborhood,
+        lat: latestSpace.lat,
+        lng: latestSpace.lng,
+        lastName,
+        firstName,
+        email,
+        password,
+        arrivalTime,
+        duration,
+        durationLabel: duration === "2" ? "Journée complète" : "1 Séance (Demi-journée)",
+        needPc,
+        totalAmount
+      };
+
+      renderPaymentPage();
+      navigateToView("payment");
+    }
+
+    function renderPaymentPage() {
+      const draft = state.draftReservation;
+      if (!draft) {
+        navigateToView("home");
+        return;
+      }
+
+      const container = document.getElementById("paymentContainer");
+      container.innerHTML = `
+        <div class="lg:col-span-7 surface-card rounded-3xl p-6 sm:p-8">
+          <div class="mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Étape 2 sur 2 • Paiement Sécurisé</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Régler ma réservation (${draft.totalAmount.toFixed(2)} DT)</h1>
+          </div>
+
+          <form id="paymentProcessForm" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="p-3 rounded-2xl border-2 border-indigo-600 bg-indigo-600/10 cursor-pointer flex items-center gap-2 text-xs font-bold">
+                <input type="radio" name="payMethod" value="Carte Bancaire / CIB" checked class="accent-indigo-600" />
+                <span>💳 Carte Bancaire</span>
+              </label>
+              <label class="p-3 rounded-2xl surface-muted cursor-pointer flex items-center gap-2 text-xs font-bold">
+                <input type="radio" name="payMethod" value="Carte e-Dinar Jeune" class="accent-indigo-600" />
+                <span>🟡 e-Dinar Poste</span>
+              </label>
+              <label class="p-3 rounded-2xl surface-muted cursor-pointer flex items-center gap-2 text-xs font-bold">
+                <input type="radio" name="payMethod" value="D17 / Sobflous Mobile" class="accent-indigo-600" />
+                <span>📱 D17 / Mobile</span>
+              </label>
+            </div>
+
+            <div>
+              <label for="payCardHolder" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Nom du titulaire *</label>
+              <input id="payCardHolder" type="text" required value="${draft.firstName} ${draft.lastName}" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm focus:outline-none focus:border-indigo-500" />
+            </div>
+
+            <div>
+              <label for="payCardNumber" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Numéro de carte ou compte e-Dinar *</label>
+              <input id="payCardNumber" type="text" required maxlength="19" placeholder="5352 8400 1290 4418" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm font-mono focus:outline-none focus:border-indigo-500" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="payExpiry" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Expiration (MM/AA) *</label>
+                <input id="payExpiry" type="text" required maxlength="5" placeholder="09/28" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm font-mono focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label for="payCvv" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Code sécurité (CVV) *</label>
+                <input id="payCvv" type="password" required maxlength="4" placeholder="•••" class="w-full px-4 py-2.5 rounded-xl surface-muted text-sm font-mono focus:outline-none focus:border-indigo-500" />
+              </div>
+            </div>
+
+            <div id="payErrorBox" class="hidden p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-xs font-semibold text-rose-600"></div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-md transition">
+              🔒 Payer ${draft.totalAmount.toFixed(2)} DT et confirmer ma place
+            </button>
+          </form>
+        </div>
+
+        <aside class="lg:col-span-5 surface-card rounded-3xl p-6 space-y-4">
+          <div class="pb-3 border-b" style="border-color: var(--border-subtle);">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Récapitulatif</span>
+            <h2 class="font-display text-xl font-extrabold mt-0.5">${draft.spaceName}</h2>
+            <p class="text-xs text-muted">📍 ${draft.neighborhood} (${draft.city})</p>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between"><span class="text-muted">Étudiant :</span><span class="font-bold">${draft.firstName} ${draft.lastName}</span></div>
+            <div class="flex justify-between"><span class="text-muted">E-mail :</span><span class="font-semibold">${draft.email}</span></div>
+            <div class="flex justify-between"><span class="text-muted">Arrivée :</span><span class="font-bold text-indigo-600 dark:text-indigo-400">🕒 ${draft.arrivalTime}</span></div>
+            <div class="flex justify-between"><span class="text-muted">Formule :</span><span class="font-semibold">${draft.durationLabel}</span></div>
+            <div class="flex justify-between"><span class="text-muted">Poste PC :</span><span class="font-bold">${draft.needPc ? "💻 Oui" : "Place seule"}</span></div>
+          </div>
+          <div class="pt-4 border-t flex items-center justify-between" style="border-color: var(--border-subtle);">
+            <span class="text-sm font-bold">Montant à payer</span>
+            <span class="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${draft.totalAmount.toFixed(2)} DT</span>
+          </div>
+        </aside>
+      `;
+
+      const cardInput = document.getElementById("payCardNumber");
+      cardInput.addEventListener("input", (e) => {
+        const digits = e.target.value.replace(/\D/g, "").slice(0, 16);
+        e.target.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+      });
+
+      document.getElementById("paymentProcessForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        finalizePaymentAndBooking();
+      });
+    }
+
+    function finalizePaymentAndBooking() {
+      const draft = state.draftReservation;
+      if (!draft) return;
+
+      const holder = document.getElementById("payCardHolder").value.trim();
+      const cardNum = document.getElementById("payCardNumber").value.replace(/\s/g, "");
+      const expiry = document.getElementById("payExpiry").value.trim();
+      const cvv = document.getElementById("payCvv").value.trim();
+      const method = document.querySelector('input[name="payMethod"]:checked')?.value || "Carte Bancaire";
+      const errBox = document.getElementById("payErrorBox");
+      const targetSpace = state.spaces.find((s) => s.id === draft.spaceId);
+
+      if (!targetSpace || targetSpace.availableSeats <= 0 || (draft.needPc && targetSpace.availablePcs <= 0)) {
+        errBox.textContent = "La disponibilité vient d'être épuisée pour cet espace. Retourne à l'étape 1 pour vérifier.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (!holder || cardNum.length < 8 || !expiry || cvv.length < 3) {
+        errBox.textContent = "Merci de compléter les informations de paiement (Titulaire, Numéro à 8-16 chiffres, Expiration et CVV).";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      targetSpace.availableSeats -= 1;
+      if (draft.needPc && targetSpace.availablePcs > 0) targetSpace.availablePcs -= 1;
+      saveAvailabilityState();
+
+      const ticketCode = `SS-${Math.floor(100000 + Math.random() * 900000)}`;
+      state.bookings.unshift({
+        ticketCode,
+        createdAt: new Date().toLocaleDateString("fr-FR"),
+        paymentMethod: method,
+        ...draft
+      });
+      try {
+        localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(state.bookings));
+      } catch (e) {}
+
+      state.draftReservation = null;
+      updateGlobalCounters();
+      renderSpacesGrid();
+      renderRecommendedCard();
+      showToast(`Paiement validé ! Ticket ${ticketCode} généré.`, "success");
+      navigateToView("bookings");
+    }
+
+    function renderMyBookingsView() {
+      const container = document.getElementById("bookingsListContainer");
+      if (!state.bookings.length) {
+        container.innerHTML = `
+          <div class="surface-card rounded-3xl p-10 text-center">
+            <p class="text-3xl mb-2">🎫</p>
+            <h3 class="font-display text-xl font-bold">Aucune réservation enregistrée</h3>
+            <p class="text-sm text-muted mt-1">Choisis un espace pour réserver ta place ou ton PC.</p>
+            <button type="button" onclick="navigateToView('home')" class="mt-5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold">
+              Explorer les espaces
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.bookings
+        .map((bk) => {
+          const mapsUrl = `https://www.openstreetmap.org/?mlat=${bk.lat}&mlon=${bk.lng}#map=16/${bk.lat}/${bk.lng}`;
+          return `
+            <article class="surface-card rounded-3xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 animate-pop">
+              <div class="space-y-2 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-extrabold">✓ PAYÉ &amp; CONFIRMÉ</span>
+                  <span class="px-3 py-1 rounded-full surface-muted text-xs font-mono font-bold">Pass #${bk.ticketCode}</span>
+                  <span class="text-xs text-muted">Réservé le ${bk.createdAt}</span>
+                </div>
+                <h3 class="font-display text-xl font-extrabold">${bk.spaceName} — ${bk.city}</h3>
+                <p class="text-xs text-muted">📍 ${bk.neighborhood}</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-xs">
+                  <div class="p-2.5 rounded-xl surface-muted"><p class="text-muted">Étudiant</p><p class="font-bold truncate">${bk.firstName} ${bk.lastName}</p></div>
+                  <div class="p-2.5 rounded-xl surface-muted"><p class="text-muted">Arrivée</p><p class="font-bold text-indigo-600 dark:text-indigo-400">🕒 ${bk.arrivalTime}</p></div>
+                  <div class="p-2.5 rounded-xl surface-muted"><p class="text-muted">Poste PC</p><p class="font-bold">${bk.needPc ? "💻 Inclus" : "Place seule"}</p></div>
+                  <div class="p-2.5 rounded-xl surface-muted"><p class="text-muted">Réglé</p><p class="font-bold text-emerald-600 dark:text-emerald-400">${bk.totalAmount.toFixed(2)} DT</p></div>
+                </div>
+              </div>
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                🗺️ Itinéraire GPS
+              </a>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleFavorite(spaceId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.favorites.indexOf(spaceId);
+      const sp = state.spaces.find((s) => s.id === spaceId);
+      if (idx === -1) {
+        state.favorites.push(spaceId);
+        showToast(`« ${sp ? sp.name : "Espace"} » ajouté aux favoris.`, "success");
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast(`« ${sp ? sp.name : "Espace"} » retiré des favoris.`);
+      }
+      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(state.favorites));
+      updateGlobalCounters();
+      renderSpacesGrid();
+      renderFavoritesDrawerList();
+    }
+
+    function openFavoritesDrawer() {
+      renderFavoritesDrawerList();
+      const overlay = document.getElementById("favoritesDrawerOverlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+    }
+
+    function closeFavoritesDrawer() {
+      const overlay = document.getElementById("favoritesDrawerOverlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+    }
+
+    function renderFavoritesDrawerList() {
+      const listEl = document.getElementById("favoritesDrawerList");
+      const favs = state.spaces.filter((s) => state.favorites.includes(s.id));
+      if (!favs.length) {
+        listEl.innerHTML = `<p class="text-xs text-muted p-6 rounded-2xl surface-muted text-center">Aucun favori enregistré.</p>`;
+        return;
+      }
+      listEl.innerHTML = favs
+        .map(
+          (sp) => `
+        <div class="p-3.5 rounded-2xl surface-muted flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">${sp.city}</span>
+            <h3 class="font-display font-bold text-sm truncate">${sp.name}</h3>
+            <p class="text-xs text-muted">Places: ${sp.availableSeats}/${sp.totalSeats} • PC: ${sp.availablePcs}/${sp.totalPcs}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="closeFavoritesDrawer(); startReservationFlow(${sp.id});" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Réserver</button>
+            <button type="button" onclick="toggleFavorite(${sp.id})" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-bold">✕</button>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function resetAllFilters() {
+      state.filters = { search: "", city: "all", category: "all", availability: "all", sort: "rating-desc" };
+      document.getElementById("searchInput").value = "";
+      document.getElementById("cityFilter").value = "all";
+      document.getElementById("categoryFilter").value = "all";
+      document.getElementById("availabilityFilter").value = "all";
+      document.getElementById("sortFilter").value = "rating-desc";
+      renderSpacesGrid();
+    }
+
+    function bindEvents() {
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      document.querySelectorAll(".mood-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeMood = btn.getAttribute("data-mood");
+          state.moodOffset = 0;
+          document.querySelectorAll(".mood-btn").forEach((b) => {
+            b.classList.remove("border-2", "border-indigo-600", "bg-indigo-600/10");
+            b.classList.add("surface-muted");
+          });
+          btn.classList.remove("surface-muted");
+          btn.classList.add("border-2", "border-indigo-600", "bg-indigo-600/10");
+          renderRecommendedCard();
+        });
+      });
+
+      document.getElementById("shuffleMoodSpotBtn").addEventListener("click", () => {
+        state.moodOffset += 1;
+        renderRecommendedCard();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.filters.search = e.target.value;
+        renderSpacesGrid();
+      });
+
+      document.getElementById("cityFilter").addEventListener("change", (e) => {
+        state.filters.city = e.target.value;
+        renderSpacesGrid();
+      });
+
+      document.getElementById("categoryFilter").addEventListener("change", (e) => {
+        state.filters.category = e.target.value;
+        renderSpacesGrid();
+      });
+
+      document.getElementById("availabilityFilter").addEventListener("change", (e) => {
+        state.filters.availability = e.target.value;
+        renderSpacesGrid();
+      });
+
+      document.getElementById("sortFilter").addEventListener("change", (e) => {
+        state.filters.sort = e.target.value;
+        renderSpacesGrid();
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        resetAllFilters();
+        showToast("Filtres réinitialisés.");
+      });
+
+      document.getElementById("openFavoritesDrawerBtn").addEventListener("click", openFavoritesDrawer);
+      document.getElementById("closeFavoritesDrawerBtn").addEventListener("click", closeFavoritesDrawer);
+      document.getElementById("favoritesDrawerOverlay").addEventListener("click", (e) => {
+        if (e.target.id === "favoritesDrawerOverlay") closeFavoritesDrawer();
+      });
+
+      document.getElementById("spotDetailModal").addEventListener("click", (e) => {
+        if (e.target.id === "spotDetailModal") closeSpotDetailModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeSpotDetailModal();
+          closeFavoritesDrawer();
+        }
+      });
+    }
+
+    /* ==========================================================================
+       CHATBOT UNIVERSEL : RÉPOND À TOUTE SAISIE UTILISATEUR
+       ========================================================================== */
+    const CHAT_QUICK = [
+      "Bibliothèque calme",
+      "Café d'étude avec PC",
+      "Espaces à Tunis",
+      "Places libres aujourd'hui",
+      "Comment réserver ?"
+    ];
+
+    const CHAT_ALIASES = {
+      "la marsa": "Tunis", "lac": "Tunis", "berges du lac": "Tunis", "londres": "Tunis",
+      "menzah": "Ariana", "ennasr": "Ariana", "soukra": "Ariana",
+      "mourouj": "Ben Arous", "ezzahra": "Ben Arous", "megrine": "Ben Arous",
+      "den den": "Manouba", "denden": "Manouba",
+      "hammamet": "Nabeul", "kelibia": "Nabeul", "cap bon": "Nabeul",
+      "medjez": "Béja", "tabarka": "Jendouba", "kef": "Le Kef", "makthar": "Siliana",
+      "sahloul": "Sousse", "boujaafar": "Sousse", "stah jabeur": "Monastir",
+      "bab bhar": "Sfax", "sbeitla": "Kasserine", "zrig": "Gabès",
+      "djerba": "Médenine", "houmt souk": "Médenine", "zarzis": "Médenine",
+      "nefta": "Tozeur", "douz": "Kébili", "sidi bouzid": "Sidi Bouzid"
+    };
+
+    function chatNorm(s) {
+      return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function chatEsc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function chatDetectCity(n) {
+      const names = [...new Set(state.spaces.map((s) => s.city))].sort((a, b) => b.length - a.length);
+      for (const c of names) {
+        if (n.includes(chatNorm(c))) return c;
+      }
+      for (const key of Object.keys(CHAT_ALIASES)) {
+        if (n.includes(key)) return CHAT_ALIASES[key];
+      }
+      return null;
+    }
+
+    function chatAddMessage(html, who) {
+      const box = document.getElementById("chatMessages");
+      const row = document.createElement("div");
+      row.className = who === "user" ? "flex justify-end" : "flex justify-start";
+      row.innerHTML = `<div class="max-w-[90%] px-3.5 py-2.5 rounded-2xl text-[13px] leading-relaxed ${
+        who === "user" ? "bg-indigo-600 text-white" : "surface-muted"
+      }">${html}</div>`;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function chatSpaceCards(list) {
+      return list
+        .map(
+          (sp) => `
+        <div class="mt-2 p-2.5 rounded-xl surface-card" style="box-shadow:none;">
+          <p class="font-bold text-[13px]">${chatEsc(sp.name)}</p>
+          <p class="text-[11px] text-muted">${chatEsc(sp.city)} • ${chatEsc(sp.category)} • ${sp.price.toFixed(1)} DT</p>
+          <p class="text-[11px] text-muted">🪑 ${sp.availableSeats}/${sp.totalSeats} places • 💻 ${sp.availablePcs}/${sp.totalPcs} PC</p>
+          <div class="flex gap-1.5 mt-2">
+            <button type="button" onclick="openSpotDetailModal(${sp.id})" class="px-2.5 py-1.5 rounded-lg surface-muted text-[11px] font-bold">Voir</button>
+            <button type="button" onclick="chatBook(${sp.id})" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">Réserver</button>
+          </div>
+        </div>`
+        )
+        .join("");
+    }
+
+    function chatBook(id) {
+      toggleChat(false);
+      startReservationFlow(id);
+    }
+
+    function chatSearchFlexible(rawText, n) {
+      const city = chatDetectCity(n);
+      const wantsPc = /\b(pc|ordi|ordinateur|poste|informatique)\b/.test(n);
+      const wantsSilence = /(silence|calme|tranquille|concentr|paix)/.test(n);
+      const wantsBudget = /(pas cher|budget|moins cher|economique|gratuit|abordable|tarif|prix|dt)/.test(n);
+      const wantsGroup = /(groupe|equipe|collab|ensemble|projet)/.test(n);
+      let cat = null;
+      if (/biblio|mediatheque|lecture|livre/.test(n)) cat = "Bibliothèque";
+      else if (/\bcafe\b|cafes|coffee/.test(n)) cat = "Café Étude";
+      else if (/cowork|bureau/.test(n)) cat = "Coworking";
+
+      const words = n
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length >= 3 && !["avec", "pour", "dans", "une", "des", "les", "sur", "qui", "quoi", "ou", "est", "sont", "avoir", "cherche", "veux", "besoin", "place", "places", "disponible", "libres", "libre"].includes(w));
+
+      let list = state.spaces.filter((s) => s.availableSeats > 0);
+      if (city) list = list.filter((s) => s.city === city);
+      if (cat) list = list.filter((s) => s.category === cat);
+      if (wantsPc) list = list.filter((s) => s.availablePcs > 0);
+      if (wantsSilence) list = list.filter((s) => s.calm === "Silence absolu" || s.category === "Bibliothèque");
+      if (wantsGroup) list = list.filter((s) => s.category === "Coworking");
+
+      if (!city && !cat && !wantsPc && !wantsSilence && !wantsGroup && words.length > 0) {
+        const keywordMatches = list.filter((s) => {
+          const hay = chatNorm(`${s.name} ${s.city} ${s.neighborhood} ${s.category} ${s.description}`);
+          return words.some((w) => hay.includes(w));
+        });
+        if (keywordMatches.length > 0) list = keywordMatches;
+      }
+
+      if (wantsBudget) list.sort((a, b) => a.price - b.price);
+      else if (wantsPc) list.sort((a, b) => b.availablePcs - a.availablePcs);
+      else list.sort((a, b) => b.availableSeats - a.availableSeats);
+
+      const parts = [];
+      if (cat) parts.push(cat.toLowerCase());
+      if (city) parts.push(`à ${city}`);
+      if (wantsPc) parts.push("avec PC libre");
+      if (wantsSilence) parts.push("au calme");
+      if (wantsBudget) parts.push("petit prix");
+
+      return {
+        list: list.slice(0, 3),
+        total: list.length,
+        label: parts.join(" ") || `pour « ${rawText.trim()} »`
+      };
+    }
+
+    function chatAnswer(text) {
+      const n = chatNorm(text);
+
+      if (/^(salut|bonjour|bonsoir|coucou|hello|hi|salam|aslema|slm|hey)\b/.test(n) && n.length < 30) {
+        return "Salut ! 👋 Je suis prêt à répondre à toutes tes questions : recherche d'un coworking, bibliothèque ou café d'étude, disponibilité des places/PC, tarifs, réservation ou toute autre question.";
+      }
+      if (/(merci|thanks|bravo|super|top|nickel)/.test(n) && n.length < 35) {
+        return "Avec grand plaisir ! Si tu veux affiner ta recherche par ville, budget ou disponibilité PC/place, dis-le-moi.";
+      }
+      if (/(comment|etape|marche).*(reserv)|reserv.*(comment|etape)|comment reserver/.test(n)) {
+        return "La réservation se fait en 2 étapes :<br>1️⃣ Clique sur <b>Réserver ma place</b>, renseigne nom, prénom, e-mail, mot de passe, heure d'arrivée et durée (avec option PC).<br>2️⃣ Choisis ton mode de paiement : ton ticket apparaît dans <b>Mes Réservations</b>.";
+      }
+      if (/(paiement|payer|carte|dinar|d17|cib|prix|tarif)/.test(n)) {
+        return "Paiement disponible par <b>Carte Bancaire / CIB</b>, <b>e-Dinar Poste</b> ou <b>D17 / Mobile</b>. Une journée complète coûte 1,8 séance et l'ajout d'un PC coûte +2,0 DT.";
+      }
+      if (/(mes reservations|mon ticket|mon pass|ticket|billet)/.test(n)) {
+        const k = state.bookings.length;
+        setTimeout(() => navigateToView("bookings"), 250);
+        return k
+          ? `Tu as <b>${k}</b> réservation${k > 1 ? "s" : ""}. J'ouvre <b>Mes Réservations</b>.`
+          : "Tu n'as pas encore de ticket enregistré. J'ouvre <b>Mes Réservations</b> pour que tu puisses consulter l'espace tickets.";
+      }
+      if (/(favori|sauvegard)/.test(n)) {
+        const k = state.favorites.length;
+        setTimeout(openFavoritesDrawer, 250);
+        return `Tu as <b>${k}</b> favori${k > 1 ? "s" : ""}. J'ouvre ta liste.`;
+      }
+      if (/(combien|nombre|stat|dispo|disponibilite).*(espace|lieu|place|pc)?/.test(n)) {
+        const seats = state.spaces.reduce((a, s) => a + s.availableSeats, 0);
+        const pcs = state.spaces.reduce((a, s) => a + s.availablePcs, 0);
+        const libs = state.spaces.filter((s) => s.category === "Bibliothèque").length;
+        const cafes = state.spaces.filter((s) => s.category === "Café Étude").length;
+        const cows = state.spaces.filter((s) => s.category === "Coworking").length;
+        return `Actuellement sur StudySpot : <b>${state.spaces.length}</b> lieux (${cows} coworkings, ${libs} bibliothèques, ${cafes} cafés d'étude), <b>${seats}</b> places libres et <b>${pcs}</b> PC disponibles.`;
+      }
+
+      const res = chatSearchFlexible(text, n);
+      if (res && res.list.length > 0) {
+        const more = res.total > res.list.length ? ` (${res.total} trouvés, voici les 3 meilleurs)` : "";
+        return `Voici les options ${chatEsc(res.label)}${more} :` + chatSpaceCards(res.list);
+      }
+
+      const fallbackSuggestions = state.spaces.filter((s) => s.availableSeats > 0).slice(0, 2);
+      return (
+        `J'ai bien noté ta demande : « <b>${chatEsc(text.trim())}</b> ». Même si aucun mot-clé exact n'a filtré un lieu précis, voici des espaces ouverts avec des places disponibles :` +
+        chatSpaceCards(fallbackSuggestions)
+      );
+    }
+
+    function chatSend(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      chatAddMessage(chatEsc(clean), "user");
+      chatAddMessage(chatAnswer(clean), "bot");
+    }
+
+    function toggleChat(forceOpen) {
+      const panel = document.getElementById("chatPanel");
+      const btn = document.getElementById("chatToggleBtn");
+      const open = typeof forceOpen === "boolean" ? forceOpen : panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      panel.classList.toggle("flex", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "✕" : "💬";
+      if (open) {
+        const box = document.getElementById("chatMessages");
+        if (!box.children.length) {
+          chatAddMessage("Salut ! 👋 Pose-moi n'importe quelle question ou cherche un coworking, une bibliothèque ou un café d'étude.", "bot");
+        }
+        document.getElementById("chatInput").focus();
+      }
+    }
+
+    function initChatbot() {
+      const chips = document.getElementById("chatChips");
+      chips.innerHTML = CHAT_QUICK.map(
+        (q) => `<button type="button" class="chat-chip px-2.5 py-1.5 rounded-full surface-muted text-[11px] font-semibold hover:border-indigo-500 transition">${chatEsc(q)}</button>`
+      ).join("");
+      chips.querySelectorAll(".chat-chip").forEach((b) => b.addEventListener("click", () => chatSend(b.textContent)));
+
+      document.getElementById("chatToggleBtn").addEventListener("click", () => toggleChat());
+      document.getElementById("chatCloseBtn").addEventListener("click", () => toggleChat(false));
+      const input = document.getElementById("chatInput");
+      const submitChat = () => {
+        const v = input.value;
+        if (!v.trim()) return;
+        input.value = "";
+        chatSend(v);
+        input.focus();
+      };
+      input.addEventListener("keydown", (e) => {
+        e.stopPropagation();
+        if (e.key === "Enter" && !e.isComposing) {
+          e.preventDefault();
+          submitChat();
+        }
+      });
+      document.getElementById("chatSendBtn").addEventListener("click", submitChat);
+      document.getElementById("chatForm").addEventListener("submit", (e) => e.preventDefault());
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      initHeroBanner();
+      loadData();
+      bindEvents();
+      renderRecommendedCard();
+      renderSpacesGrid();
+      initChatbot();
+    });
+  </script>
+</body>
+</html>
