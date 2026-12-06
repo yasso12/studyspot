@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudySpot Tunisie — Réservation Coworking, Places &amp; PC en Ligne</title>
+  <title> Spacespot Tunisie — Réservation Coworking, Places &amp; PC en Ligne</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -290,8 +290,7 @@
         <div class="lg:col-span-6 relative min-h-[260px] sm:min-h-[340px] lg:min-h-[390px] bg-violet-950">
           <img
             id="heroStudentsBanner"
-            src=""
-            alt="Étudiants travaillant et collaborant dans un espace d'étude moderne aux accents violet royal"
+            src="./images/image.png"
             class="w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#171024]/80 via-transparent to-transparent flex items-end p-5 sm:p-6">
@@ -761,8 +760,7 @@
     function initHeroBanner() {
       const img = document.getElementById("heroStudentsBanner");
       if (!img) return;
-      const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(HERO_STUDENTS_SVG.trim());
-      img.src = svgDataUrl;
+      img.src = "./images/image.png";
     }
 
     function getExplicitSpaceIllustrationSVG(sceneType, c1, c2, title) {
@@ -843,27 +841,27 @@
     /* ==========================================================================
        CATALOGUE ENRICHI : COWORKINGS, BIBLIOTHÈQUES & CAFÉS D'ÉTUDE
        ========================================================================== */
-    const CATEGORY_PHOTOS = {
+
+      const CATEGORY_PHOTOS = {
       "Coworking": [
         "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=75",
         "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=75"
       ],
       "Bibliothèque": [
         "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=75",
-        "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=75"
+      "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=75"
       ],
       "Café Étude": [
         "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=75",
         "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=75"
-      ]
-    };
-
+      ],
+      }
     const GOVERNORATES_CONFIG = [
       {
         gov: "Tunis", lat: 36.8355, lng: 10.2325,
         spaces: [
           { name: "Cogite Coworking Lac 1", neighborhood: "Les Berges du Lac 1, Tunis", category: "Coworking", scene: "coworking", totalSeats: 36, availableSeats: 14, totalPcs: 12, availablePcs: 5, wifi: 5, calm: "Calme étudiant", outlets: "À chaque table", price: 6.0, hours: "08h00 - 22h00", lat: 36.8355, lng: 10.2325, description: "Espace de coworking lumineux face au lac avec fibre optique, postes PC équipés et salle de réunion." },
-          { name: "Bibliothèque Centrale de Tunis", neighborhood: "Avenue de Londres, Tunis", category: "Bibliothèque", scene: "quiet-library", totalSeats: 48, availableSeats: 21, totalPcs: 10, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 20h00", lat: 36.8012, lng: 10.1795, description: "Salle de lecture calme et lumineuse avec postes informatiques et espace révision." }
+          { name: "Bibliothèque Centrale de Tunis", neighborhood: "Avenue de Londres, Tunis", category: "Bibliothèque", scene: "quiet-library", totalSeats: 48, availableSeats: 21, totalPcs: 10, availablePcs: 4, wifi: 4, calm: "Silence absolu", outlets: "Nombreuses", price: 2.0, hours: "08h30 - 20h00", lat: 36.8012, lng: 10.1795, description: "Salle de lecture calme et lumineuse avec postes informatiques et espace révision.",image:"./images/bib centrale de tunis .png" }
         ]
       },
       {
